@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WIDOK 02: obrazy, licznik, kości. ScrollView tylko po to, żeby wszystko było widać
+     na małym ekranie - na egzaminie wystarczy sam LinearLayout. id "main" zostaje. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5DC"
+    tools:context=".MainActivity">
+
+    <!-- rozkład pionowy; paddingTop = "margines wewnętrzny górny 20" (22.06) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="20dp">
+
+        <!-- ===== 22.06: tytuł, obraz na całą szerokość, przyciski obok siebie, licznik ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#A52A2A"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Domek w górach"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp" />
+
+        <!-- obraz z res/drawable/obraz.jpg; adjustViewBounds = wypełnia szerokość, zachowuje proporcje -->
+        <ImageView
+            android:id="@+id/obraz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="obraz"
+            android:scaleType="fitCenter"
+            android:src="@drawable/obraz" />
+
+        <!-- zagnieżdżony rozkład POZIOMY dla przycisków; weight=1 -> równe szerokości -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#008080"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/przyciskPolub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="#008080"
+                android:text="POLUB"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/przyciskUsun"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="#008080"
+                android:text="USUŃ"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/przyciskZapisz"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="#008080"
+                android:text="ZAPISZ"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- wyrównany do prawej: gravity="end" -->
+        <TextView
+            android:id="@+id/napisPolubienia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:padding="5dp"
+            android:text="0 polubień"
+            android:textColor="#000000" />
+
+        <!-- linia horyzontalna = View o wysokości 1dp z kolorem tła -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#808080" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:text="Opis"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:text="Odwiedź komfortowy domek w Sudetach, blisko do szlaków turystycznych"
+            android:textColor="#808080" />
+
+        <!-- ===== 24.06 / 26.01: pięć kości w rozkładzie poziomym ===== -->
+        <Button
+            android:id="@+id/przyciskRzut"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="10dp"
+            android:backgroundTint="#D2691E"
+            android:text="RZUĆ KOŚĆMI" />
+
+        <!-- obrazy: wysokość 60, marginesy, weight=1 -> wypełniają całą szerokość, nie stykają się -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/kosc1"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                android:contentDescription="kość 1"
+                android:src="@drawable/kosc0" />
+
+            <ImageView
+                android:id="@+id/kosc2"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                android:contentDescription="kość 2"
+                android:src="@drawable/kosc0" />
+
+            <ImageView
+                android:id="@+id/kosc3"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                android:contentDescription="kość 3"
+                android:src="@drawable/kosc0" />
+
+            <ImageView
+                android:id="@+id/kosc4"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                android:contentDescription="kość 4"
+                android:src="@drawable/kosc0" />
+
+            <ImageView
+                android:id="@+id/kosc5"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                android:contentDescription="kość 5"
+                android:src="@drawable/kosc0" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/napisWynikRzutu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:text="Wynik tego losowania: 0"
+            android:textColor="#000000" />
+
+        <TextView
+            android:id="@+id/napisWynikGry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:text="Wynik gry: 0"
+            android:textColor="#000000" />
+
+        <Button
+            android:id="@+id/przyciskReset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="10dp"
+            android:backgroundTint="#D2691E"
+            android:text="RESETUJ WYNIK" />
+
+    </LinearLayout>
+</ScrollView>

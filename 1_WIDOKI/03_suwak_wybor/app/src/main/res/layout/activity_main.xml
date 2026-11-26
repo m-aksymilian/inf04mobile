@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WIDOK 03: suwak (SeekBar), lista wyboru (ListView), pole czasu, podsumowanie, karuzela napisów.
+     Bez ScrollView: ListView w ScrollView pokazuje tylko 1 wiersz. id "main" zostaje. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#90EE90"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- ===== 24.01: wizyta u weterynarza ===== -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2E8B57"
+        android:padding="10dp"
+        android:text="Wizyta u weterynarza"
+        android:textColor="#000000"
+        android:textSize="26sp" />
+
+    <EditText
+        android:id="@+id/poleWlasciciel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Imię i nazwisko właściciela..."
+        android:inputType="textPersonName" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gatunek"
+        android:textColor="#000000" />
+
+    <!-- lista: elementy podaje adapter w kodzie; wrap_content = wysokość wg liczby elementów;
+         choiceMode singleChoice = zaznaczony jeden element -->
+    <ListView
+        android:id="@+id/listaGatunkow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:choiceMode="singleChoice" />
+
+    <!-- zagnieżdżony rozkład POZIOMY: napisy + suwak -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ile ma lat? "
+            android:textColor="#000000" />
+
+        <TextView
+            android:id="@+id/napisWiek"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#000000" />
+
+        <!-- suwak: wartość początkowa progress=0, max=20 -->
+        <SeekBar
+            android:id="@+id/suwakWiek"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="20"
+            android:progress="0" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/poleCel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Cel wizyty"
+        android:inputType="text" />
+
+    <!-- pole czasu: EditText z inputType="time" (key akceptuje to albo TimePicker) -->
+    <EditText
+        android:id="@+id/poleCzas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="time"
+        android:text="16:00" />
+
+    <Button
+        android:id="@+id/przyciskOk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="OK" />
+
+    <TextView
+        android:id="@+id/napisPodsumowanie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="#000000" />
+
+    <!-- ===== 23.06: właściwości czcionki ===== -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:background="#000000" />
+
+    <TextView
+        android:id="@+id/napisRozmiar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#558B2F"
+        android:text="Rozmiar: 0"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <SeekBar
+        android:id="@+id/suwakRozmiar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="40" />
+
+    <TextView
+        android:id="@+id/napisCytat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dzień dobry"
+        android:textColor="#000000" />
+
+    <!-- przycisk wyśrodkowany, tekst pogrubiony -->
+    <Button
+        android:id="@+id/przyciskNastepny"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="#558B2F"
+        android:gravity="center"
+        android:text="&gt;&gt;"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+</LinearLayout>

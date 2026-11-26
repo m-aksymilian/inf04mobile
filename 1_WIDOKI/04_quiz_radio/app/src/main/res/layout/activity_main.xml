@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WIDOK 04: quiz - obraz, pytanie, 3 pola radio (RadioGroup = tylko jedno zaznaczone), przycisk.
+     id "main" zostaje. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2E7CB8"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- padding NIE na rozkładzie "main": kod insets z szablonu nadpisuje jego padding -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- obraz wyśrodkowany w poziomie -->
+        <ImageView
+            android:id="@+id/obrazPytania"
+            android:layout_width="wrap_content"
+            android:layout_height="250dp"
+            android:layout_gravity="center_horizontal"
+            android:adjustViewBounds="true"
+            android:contentDescription="obraz do pytania"
+            android:src="@drawable/zad1" />
+
+        <!-- treść pytania: większa czcionka, wyśrodkowana -->
+        <TextView
+            android:id="@+id/trescPytania"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="10dp"
+            android:text="Które to schronisko?"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp" />
+
+        <!-- RadioGroup: jednocześnie można wybrać tylko jedno pole; wyrównane do lewej (domyślnie) -->
+        <RadioGroup
+            android:id="@+id/grupaOdpowiedzi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/odpowiedz1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#FFFFFF"
+                android:text="Na Rysiance."
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/odpowiedz2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#FFFFFF"
+                android:text="Na Wielkiej Raczy."
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/odpowiedz3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#FFFFFF"
+                android:text="Na Wielkiej Rycerzowej."
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/przyciskDalej"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="10dp"
+            android:text="DALEJ"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</LinearLayout>

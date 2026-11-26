@@ -1,0 +1,11 @@
+# 0_BAZA – the base program
+
+What Android Studio creates with **New Project → Empty Views Activity** (Kotlin, min SDK 24). Every view in `1_WIDOKI` starts as a copy of this.
+
+The only files you edit at the exam:
+- `app/src/main/res/layout/activity_main.xml`: the layout (root has `android:id="@+id/main"`, **keep it**)
+- `app/src/main/java/com/example/<name>/MainActivity.kt`: the code. Write your code **below** the insets block in `onCreate`.
+- `app/src/main/res/drawable/`: images from the exam archive
+- optionally `res/values/themes.xml`: change `DayNight` → `Light` if the emulator is in dark mode
+
+Everything else (Gradle files, manifest, icons) stays untouched.

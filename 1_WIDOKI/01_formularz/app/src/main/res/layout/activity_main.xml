@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WIDOK 01: formularz. Rozkład liniowy pionowy (key: "rozkład liniowy").
+     id "main" MUSI zostać - używa go kod z szablonu (insets) w MainActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    tools:context=".MainActivity">
+
+    <!-- Tytuł: tło + biała czcionka + większy rozmiar (21.06: Teal #008080) -->
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#008080"
+        android:padding="10dp"
+        android:text="Rejestruj konto"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp" />
+
+    <!-- Napis + pole z podpowiedzią (hint), na całą szerokość (match_parent) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="Podaj e-mail:"
+        android:textColor="#000000" />
+
+    <EditText
+        android:id="@+id/poleEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="email"
+        android:inputType="textEmailAddress" />
+
+    <!-- Pole hasła: ukrywa znaki (inputType="textPassword") -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="Podaj hasło:"
+        android:textColor="#000000" />
+
+    <EditText
+        android:id="@+id/poleHaslo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="Powtórz hasło:"
+        android:textColor="#000000" />
+
+    <EditText
+        android:id="@+id/polePowtorzHaslo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword" />
+
+    <!-- Przycisk wyśrodkowany: layout_gravity="center_horizontal".
+         Kolor tła przycisku: backgroundTint (samo android:background nie działa w Material3) -->
+    <Button
+        android:id="@+id/przyciskZatwierdz"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="10dp"
+        android:backgroundTint="#008080"
+        android:text="ZATWIERDŹ"
+        android:textColor="#FFFFFF" />
+
+    <!-- Obszar komunikatów, wyśrodkowany. Stan początkowy: autor + numer zdającego -->
+    <TextView
+        android:id="@+id/komunikat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Autor: 00000000000"
+        android:textColor="#000000" />
+
+    <!-- ===== 25.01: pole tylko na liczby + przycisk + napis z wynikiem ===== -->
+    <EditText
+        android:id="@+id/poleNumer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="#87CEEB"
+        android:hint="Podaj nr prania 1..12"
+        android:inputType="number"
+        android:padding="10dp"
+        android:textColor="#000080"
+        android:textColorHint="#000080" />
+
+    <Button
+        android:id="@+id/przyciskNumer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="10dp"
+        android:backgroundTint="#4169E1"
+        android:text="Zatwierdź" />
+
+    <TextView
+        android:id="@+id/napisNumer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Numer prania: nie podano"
+        android:textColor="#000000" />
+
+    <!-- ===== 25.01: przycisk przełącznik Włącz / Wyłącz, obok napis (rozkład poziomy) ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/przyciskWlacz"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:backgroundTint="#4169E1"
+            android:text="Włącz" />
+
+        <TextView
+            android:id="@+id/napisStan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Odkurzacz wyłączony"
+            android:textColor="#000000" />
+    </LinearLayout>
+
+</LinearLayout>
