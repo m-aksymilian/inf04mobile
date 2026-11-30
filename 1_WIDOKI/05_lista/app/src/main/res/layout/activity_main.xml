@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WIDOK 05: lista (ListView) z kolekcji + dodawanie elementu. id "main" zostaje. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F8FF"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- padding NIE na rozkładzie "main": kod insets z szablonu nadpisuje jego padding -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -19,68 +16,66 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Notatki"
-            android:textColor="#0000CD"
+            android:text="Planner zadań"
             android:textSize="30sp" />
 
-        <!-- lista zajmuje wolne miejsce (height 0 + weight 1);
-             kolor i grubość separatora: divider + dividerHeight (23.01: Crimson) -->
-        <ListView
-            android:id="@+id/listaNotatek"
+        <EditText
+            android:id="@+id/poleNazwa"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:divider="#DC143C"
-            android:dividerHeight="2dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Dodanie notatki"
-            android:textColor="#0000CD"
-            android:textSize="22sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tytuł notatki: "
-            android:textColor="#000000" />
+            android:hint="Nazwa" />
 
         <EditText
-            android:id="@+id/poleTytul"
+            android:id="@+id/poleOpis"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="text" />
+            android:hint="Opis" />
 
-        <TextView
+        <Spinner
+            android:id="@+id/spinnerKategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/przyciskDodaj"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Treść notatki: "
-            android:textColor="#000000" />
+            android:text="Dodaj" />
 
-        <!-- 23.01: zagnieżdżony rozkład POZIOMY: pole edycyjne + przycisk obok -->
-        <LinearLayout
+        <ListView
+            android:id="@+id/listaZadan"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Spinner
+            android:id="@+id/spinnerFiltr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Switch
+            android:id="@+id/przelacznik"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pokaż tylko niewykonane" />
+
+        <TextView
+            android:id="@+id/tekstSzczegoly"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:text="Wybierz zadanie" />
 
-            <EditText
-                android:id="@+id/poleTresc"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Nowy element"
-                android:inputType="text" />
+        <Button
+            android:id="@+id/przyciskWykonane"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oznacz jako wykonane" />
 
-            <Button
-                android:id="@+id/przyciskDodaj"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="#DC143C"
-                android:text="DODAJ"
-                android:textColor="#FFFFFF" />
-        </LinearLayout>
+        <Button
+            android:id="@+id/przyciskUsun"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Usuń" />
 
     </LinearLayout>
 </LinearLayout>
