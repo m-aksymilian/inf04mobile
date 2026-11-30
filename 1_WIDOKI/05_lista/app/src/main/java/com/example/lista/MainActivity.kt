@@ -20,7 +20,6 @@ class Zadanie(val nazwa: String, val opis: String, val kategoria: String, var wy
         return "$nazwa [$kategoria]" + if (wykonane) " ✔" else ""
     }
 }
-dd
 class MainActivity : AppCompatActivity() {
 
     val wszystkie = ArrayList<Zadanie>()   // wszystkie zadania
