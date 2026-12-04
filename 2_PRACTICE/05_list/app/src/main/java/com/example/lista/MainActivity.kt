@@ -11,7 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 // 26.06: klasa z aplikacji konsolowej; toString() decyduje, co pokazuje wiersz listy
-class Notatka(val tytul: String, val tresc: String, val wazna: Boolean = false) {
+class Notatka(var tytul: String, var tresc: String, var wazna: Boolean) {
     override fun toString(): String {
         return "$tytul\n$tresc"
     }
@@ -21,7 +21,9 @@ class MainActivity : AppCompatActivity() {
 
     // kolekcja = źródło danych listy (23.01: zwykłe napisy -> ArrayList<String>)
     val notatki = ArrayList<Notatka>()
-    private lateinit var adapter: ArrayAdapter<Notatka>
+    lateinit var adapter: ArrayAdapter<Notatka>
+    lateinit var poleTytul: EditText
+    lateinit var poleTresc: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,24 +35,30 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val listaNotatek = findViewById<ListView>(R.id.listaNotatek)
-        val poleTytul = findViewById<EditText>(R.id.poleTytul)
-        val poleTresc = findViewById<EditText>(R.id.poleTresc)
-        val przyciskDodaj = findViewById<Button>(R.id.przyciskDodaj)
+        poleTytul = findViewById(R.id.poleTytul)
+        poleTresc = findViewById(R.id.poleTresc)
 
         // stan początkowy (23.01: 3 napisy z dane.txt, 26.06: jedna dowolna notatka)
-        notatki.add(Notatka("Zakupy", "chleb, masło, ser"))
+        notatki.add(Notatka("Zakupy", "chleb, masło, ser", false))
 
         // adapter łączy kolekcję z ListView
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notatki)
+        val listaNotatek = findViewById<ListView>(R.id.listaNotatek)
         listaNotatek.adapter = adapter
 
+        val przyciskDodaj = findViewById<Button>(R.id.przyciskDodaj)
         przyciskDodaj.setOnClickListener {
-            val nowa = Notatka(poleTytul.text.toString(), poleTresc.text.toString())   // nie jest ważna
-            notatki.add(nowa)                // dodanie na koniec kolekcji
-            adapter.notifyDataSetChanged()   // odświeżenie widoku listy
-            poleTytul.text.clear()
-            poleTresc.text.clear()
+            dodajNotatke()
         }
+    }
+
+    // nowa notatka (nie jest ważna) na koniec kolekcji + odświeżenie listy
+    fun dodajNotatke() {
+        val tytul = poleTytul.text.toString()
+        val tresc = poleTresc.text.toString()
+        notatki.add(Notatka(tytul, tresc, false))
+        adapter.notifyDataSetChanged()
+        poleTytul.setText("")
+        poleTresc.setText("")
     }
 }

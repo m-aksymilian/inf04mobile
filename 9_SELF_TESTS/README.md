@@ -2,7 +2,7 @@
 
 [⬅ main playbook](../README.md)
 
-Start the emulator (Android Studio → Device Manager → ▶), then double-click **`run_all_checks.bat`**. It:
+Start the emulator (Android Studio → Device Manager → ▶), keep its screen unlocked, then double-click **`run_all_checks.bat`**. It:
 
 1. **builds `component_check`** (`build_component_check.ps1`): every component from `3_COMPONENTS/*.md` becomes its own screen. The XML block is its layout, and the Kotlin blocks are pasted where their first comment line says, exactly like you would paste them. The start template is included too. The script also refreshes the catalog table in `3_COMPONENTS/README.md`.
 2. **compiles everything**: all 10 exam tasks, the 6 practice apps and all 69 components, plus their tests. It's one Gradle build (`settings.gradle.kts` here includes every project's `app` module).

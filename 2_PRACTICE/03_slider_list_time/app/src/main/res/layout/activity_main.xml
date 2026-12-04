@@ -60,15 +60,12 @@
             android:layout_height="wrap_content"
             android:text="0"
             android:textColor="#000000" />
-
-        <!-- suwak: wartość początkowa progress=0, max=20 -->
         <SeekBar
             android:id="@+id/suwakWiek"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:max="20"
-            android:progress="0" />
+            android:max="20" />
     </LinearLayout>
 
     <EditText

@@ -22,18 +22,18 @@ class WidokTest {
 
     @Test
     fun walidacjaFormularza() {
-        onView(withId(R.id.komunikat)).check(matches(withText("Autor: 00000000000")))
+        onView(withId(R.id.napisKomunikat)).check(matches(withText("Autor: 00000000000")))
         onView(withId(R.id.poleEmail)).perform(typeText("janexample.com"), closeSoftKeyboard())
         onView(withId(R.id.przyciskZatwierdz)).perform(click())
-        onView(withId(R.id.komunikat)).check(matches(withText("Nieprawidłowy adres e-mail")))
+        onView(withId(R.id.napisKomunikat)).check(matches(withText("Nieprawidłowy adres e-mail")))
         onView(withId(R.id.poleEmail)).perform(replaceText("jan@example.com"))
         onView(withId(R.id.poleHaslo)).perform(replaceText("abc"))
         onView(withId(R.id.polePowtorzHaslo)).perform(replaceText("abd"))
         onView(withId(R.id.przyciskZatwierdz)).perform(click())
-        onView(withId(R.id.komunikat)).check(matches(withText("Hasła się różnią")))
+        onView(withId(R.id.napisKomunikat)).check(matches(withText("Hasła się różnią")))
         onView(withId(R.id.polePowtorzHaslo)).perform(replaceText("abc"))
         onView(withId(R.id.przyciskZatwierdz)).perform(click())
-        onView(withId(R.id.komunikat)).check(matches(withText("Witaj jan@example.com")))
+        onView(withId(R.id.napisKomunikat)).check(matches(withText("Witaj jan@example.com")))
     }
 
     @Test

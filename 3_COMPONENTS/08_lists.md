@@ -43,7 +43,7 @@ Use for: "dopisanie do kolekcji treści z pola edycyjnego, widok listy jest auto
     android:orientation="horizontal">
 
     <EditText
-        android:id="@+id/poleNowaNotatka"
+        android:id="@+id/poleNowy"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -51,7 +51,7 @@ Use for: "dopisanie do kolekcji treści z pola edycyjnego, widok listy jest auto
         android:inputType="text" />
 
     <Button
-        android:id="@+id/przyciskDodajNotatke"
+        android:id="@+id/przyciskDodaj"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="DODAJ" />
@@ -74,18 +74,18 @@ import android.widget.ListView
 ```kotlin
 // POLA (nad onCreate)
 val notatki = arrayListOf("Zakupy: chleb, masło, ser", "Do zrobienia: obiad, umyć podłogi")
-lateinit var adapterNotatek: ArrayAdapter<String>
-lateinit var poleNowaNotatka: EditText
+lateinit var adapter: ArrayAdapter<String>
+lateinit var poleNowy: EditText
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
-poleNowaNotatka = findViewById(R.id.poleNowaNotatka)
+poleNowy = findViewById(R.id.poleNowy)
 val listaNotatek = findViewById<ListView>(R.id.listaNotatek)
-adapterNotatek = ArrayAdapter(this, android.R.layout.simple_list_item_1, notatki)
-listaNotatek.adapter = adapterNotatek
-val przyciskDodajNotatke = findViewById<Button>(R.id.przyciskDodajNotatke)
-przyciskDodajNotatke.setOnClickListener {
+adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notatki)
+listaNotatek.adapter = adapter
+val przyciskDodaj = findViewById<Button>(R.id.przyciskDodaj)
+przyciskDodaj.setOnClickListener {
     dodajNotatke()
 }
 ```
@@ -93,9 +93,9 @@ przyciskDodajNotatke.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun dodajNotatke() {
-    notatki.add(poleNowaNotatka.text.toString())
-    adapterNotatek.notifyDataSetChanged()
-    poleNowaNotatka.setText("")
+    notatki.add(poleNowy.text.toString())
+    adapter.notifyDataSetChanged()
+    poleNowy.setText("")
 }
 ```
 
@@ -194,16 +194,16 @@ import android.widget.ListView
 
 ```kotlin
 // POLA (nad onCreate)
-val notatkiObiekty = ArrayList<Notatka>()
-lateinit var adapterObiektow: ArrayAdapter<Notatka>
+val notatki = ArrayList<Notatka>()
+lateinit var adapter: ArrayAdapter<Notatka>
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
-notatkiObiekty.add(Notatka("tenis", "Gra z Ewą w poniedziałek", false))
+notatki.add(Notatka("tenis", "Gra z Ewą w poniedziałek", false))
 val listaObiektow = findViewById<ListView>(R.id.listaObiektow)
-adapterObiektow = ArrayAdapter(this, android.R.layout.simple_list_item_1, notatkiObiekty)
-listaObiektow.adapter = adapterObiektow
+adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notatki)
+listaObiektow.adapter = adapter
 val przyciskDodajObiekt = findViewById<Button>(R.id.przyciskDodajObiekt)
 przyciskDodajObiekt.setOnClickListener {
     dodajObiekt()
@@ -213,8 +213,8 @@ przyciskDodajObiekt.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun dodajObiekt() {
-    notatkiObiekty.add(Notatka("Nowa", "Treść notatki", false))
-    adapterObiektow.notifyDataSetChanged()
+    notatki.add(Notatka("Nowa", "Treść notatki", false))
+    adapter.notifyDataSetChanged()
 }
 ```
 
@@ -238,14 +238,14 @@ import android.widget.ListView
 ```kotlin
 // POLA (nad onCreate)
 val elementy = arrayListOf("Pierwszy", "Drugi", "Trzeci")
-lateinit var adapterElementow: ArrayAdapter<String>
+lateinit var adapter: ArrayAdapter<String>
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
 val listaDoUsuwania = findViewById<ListView>(R.id.listaDoUsuwania)
-adapterElementow = ArrayAdapter(this, android.R.layout.simple_list_item_1, elementy)
-listaDoUsuwania.adapter = adapterElementow
+adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, elementy)
+listaDoUsuwania.adapter = adapter
 listaDoUsuwania.setOnItemLongClickListener { parent, view, position, id ->
     usunElement(position)
     true
@@ -256,7 +256,7 @@ listaDoUsuwania.setOnItemLongClickListener { parent, view, position, id ->
 // FUNKCJE (pod onCreate)
 fun usunElement(numer: Int) {
     elementy.removeAt(numer)
-    adapterElementow.notifyDataSetChanged()
+    adapter.notifyDataSetChanged()
 }
 ```
 
@@ -317,7 +317,7 @@ fun pokazWybor() {
 
 ### LST-08 · Filtering: show only the matching items
 
-Use for: "wyszukaj", "pokaż tylko…". Keep **two** collections: all items, plus the visible ones that the adapter shows.
+Use for: "wyszukaj", "pokaż tylko…". Upper and lower case letters count as different (`Kupić` ≠ `kupić`). Keep **two** collections: all items, plus the visible ones that the adapter shows.
 
 ```xml
 <EditText
@@ -351,7 +351,7 @@ import android.widget.ListView
 // POLA (nad onCreate)
 val wszystkie = arrayListOf("Kupić chleb", "Umyć auto", "Kupić mleko")
 val widoczne = ArrayList<String>()
-lateinit var adapterWidocznych: ArrayAdapter<String>
+lateinit var adapter: ArrayAdapter<String>
 lateinit var poleFiltr: EditText
 ```
 
@@ -360,8 +360,8 @@ lateinit var poleFiltr: EditText
 poleFiltr = findViewById(R.id.poleFiltr)
 widoczne.addAll(wszystkie)
 val listaFiltrowana = findViewById<ListView>(R.id.listaFiltrowana)
-adapterWidocznych = ArrayAdapter(this, android.R.layout.simple_list_item_1, widoczne)
-listaFiltrowana.adapter = adapterWidocznych
+adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, widoczne)
+listaFiltrowana.adapter = adapter
 val przyciskFiltruj = findViewById<Button>(R.id.przyciskFiltruj)
 przyciskFiltruj.setOnClickListener {
     filtruj()
@@ -374,10 +374,10 @@ fun filtruj() {
     val szukany = poleFiltr.text.toString()
     widoczne.clear()
     for (element in wszystkie) {
-        if (element.contains(szukany, true)) {
+        if (element.contains(szukany)) {
             widoczne.add(element)
         }
     }
-    adapterWidocznych.notifyDataSetChanged()
+    adapter.notifyDataSetChanged()
 }
 ```

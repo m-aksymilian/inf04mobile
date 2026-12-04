@@ -1,19 +1,15 @@
-package com.example.mojaaplikacja   // <- KEEP YOUR OWN package line from Android Studio, paste the rest below it
+package com.example.mojaaplikacja   // <- ZOSTAW SWOJĄ linię package z Android Studio, wklej resztę pod nią
 
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+// tu wklej bloki "// IMPORTY"
 
 class MainActivity : AppCompatActivity() {
 
-    // ===== POLA: dane aplikacji + kontrolki używane w kilku funkcjach =====
-    lateinit var poleTekst: EditText
-    lateinit var napisWynik: TextView
+    // tu wklej bloki "// POLA (nad onCreate)"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,19 +21,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // ===== W onCreate: findViewById + podpięcie przycisków =====
-        poleTekst = findViewById(R.id.poleTekst)
-        napisWynik = findViewById(R.id.napisWynik)
-
-        val przyciskOk = findViewById<Button>(R.id.przyciskOk)
-        przyciskOk.setOnClickListener {
-            zatwierdz()
-        }
+        // tu wklej bloki "// W onCreate (pod blokiem insets)"
     }
 
-    // ===== FUNKCJE: co robią przyciski =====
-    fun zatwierdz() {
-        val tekst = poleTekst.text.toString()
-        napisWynik.text = "Wpisano: $tekst"
-    }
+    // tu wklej bloki "// FUNKCJE (pod onCreate)"
 }

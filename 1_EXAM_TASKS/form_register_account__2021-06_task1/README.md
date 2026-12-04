@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheets: [21.06 SG](exam_sheet_2021-06_task1_SG.pdf), [22.01 SG](exam_sheet_2022-01_task1_SG.pdf) · Keys: [21.06](grading_key_2021-06_task1_SG.pdf), [22.01](grading_key_2022-01_task1_SG.pdf)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/rejestracja/MainActivity.kt) · no images
 

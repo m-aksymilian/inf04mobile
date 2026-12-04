@@ -13,7 +13,6 @@
         android:id="@+id/obrazPytania"
         android:layout_width="match_parent"
         android:layout_height="250dp"
-        android:layout_gravity="center_horizontal"
         android:layout_margin="10dp"
         android:src="@drawable/zad1" />
 
@@ -26,7 +25,7 @@
         android:textColor="#FFFFFF"
         android:textSize="28sp" />
 
-    <!-- RadioGroup: only one radio button can be checked at a time -->
+    <!-- RadioGroup: można zaznaczyć tylko jedno pole radio -->
     <RadioGroup
         android:id="@+id/grupaOdpowiedzi"
         android:layout_width="match_parent"

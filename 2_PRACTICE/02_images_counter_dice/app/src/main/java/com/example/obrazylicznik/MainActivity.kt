@@ -8,26 +8,30 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
     // 22.06: licznik polubień
-    private var liczbaPolubien = 0
+    var liczbaPolubien = 0
 
-    // 24.06 / 26.01: kości
-    // indeks w tablicy = liczba oczek (kosc0 = pusta / znak zapytania)
-    private val obrazyKosci = intArrayOf(
-        R.drawable.kosc0, R.drawable.kosc1, R.drawable.kosc2, R.drawable.kosc3,
-        R.drawable.kosc4, R.drawable.kosc5, R.drawable.kosc6
+    // 24.06 / 26.01: kości (indeks w tablicy = liczba oczek, kosc0 = pusta ściana)
+    val grafikiKosci = arrayOf(
+        R.drawable.kosc0,
+        R.drawable.kosc1,
+        R.drawable.kosc2,
+        R.drawable.kosc3,
+        R.drawable.kosc4,
+        R.drawable.kosc5,
+        R.drawable.kosc6
     )
-    private val wartosciKosci = IntArray(5)                  // wyrzucone oczka
-    private val kostkaDostepna = BooleanArray(5) { true }   // 26.01: kliknięta kość = zablokowana
-    private var wynikGry = 0
+    val wylosowane = IntArray(5)
+    val dostepne = arrayOf(true, true, true, true, true)
+    var wynikGry = 0
 
-    private lateinit var kosci: Array<ImageView>
-    private lateinit var napisWynikRzutu: TextView
-    private lateinit var napisWynikGry: TextView
+    lateinit var napisPolubienia: TextView
+    val obrazy = ArrayList<ImageView>()
+    lateinit var napisWynikRzutu: TextView
+    lateinit var napisWynikGry: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,83 +43,102 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // ===== 22.06: POLUB +1, USUŃ -1 (nie mniej niż 0) =====
-        val napisPolubienia = findViewById<TextView>(R.id.napisPolubienia)
-
-        findViewById<Button>(R.id.przyciskPolub).setOnClickListener {
-            liczbaPolubien++
-            napisPolubienia.text = "$liczbaPolubien polubień"
-        }
-
-        findViewById<Button>(R.id.przyciskUsun).setOnClickListener {
-            if (liczbaPolubien > 0) {
-                liczbaPolubien--
-            }
-            napisPolubienia.text = "$liczbaPolubien polubień"
-        }
-
-        // ===== 24.06 / 26.01: kości =====
-        kosci = arrayOf(
-            findViewById(R.id.kosc1), findViewById(R.id.kosc2), findViewById(R.id.kosc3),
-            findViewById(R.id.kosc4), findViewById(R.id.kosc5)
-        )
+        napisPolubienia = findViewById(R.id.napisPolubienia)
+        obrazy.add(findViewById(R.id.obrazKosc1))
+        obrazy.add(findViewById(R.id.obrazKosc2))
+        obrazy.add(findViewById(R.id.obrazKosc3))
+        obrazy.add(findViewById(R.id.obrazKosc4))
+        obrazy.add(findViewById(R.id.obrazKosc5))
         napisWynikRzutu = findViewById(R.id.napisWynikRzutu)
         napisWynikGry = findViewById(R.id.napisWynikGry)
 
-        findViewById<Button>(R.id.przyciskRzut).setOnClickListener {
+        val przyciskPolub = findViewById<Button>(R.id.przyciskPolub)
+        val przyciskUsun = findViewById<Button>(R.id.przyciskUsun)
+        val przyciskRzut = findViewById<Button>(R.id.przyciskRzut)
+        val przyciskReset = findViewById<Button>(R.id.przyciskReset)
+        przyciskPolub.setOnClickListener {
+            polub()
+        }
+        przyciskUsun.setOnClickListener {
+            usunPolubienie()
+        }
+        przyciskRzut.setOnClickListener {
             rzucKoscmi()
         }
-
-        findViewById<Button>(R.id.przyciskReset).setOnClickListener {
+        przyciskReset.setOnClickListener {
             resetujWynik()
         }
 
-        // 26.01: kliknięcie obrazu kości przełącza dostępność + przezroczystość 50%
-        for (i in kosci.indices) {
-            kosci[i].setOnClickListener {
-                kostkaDostepna[i] = !kostkaDostepna[i]
-                if (kostkaDostepna[i]) {
-                    kosci[i].alpha = 1.0f
-                } else {
-                    kosci[i].alpha = 0.5f
-                }
+        // 26.01: kliknięcie kości blokuje ją (50% przezroczystości) i odblokowuje
+        for (i in 0 until obrazy.size) {
+            obrazy[i].setOnClickListener {
+                zmienDostepnosc(i)
             }
         }
     }
 
-    private fun rzucKoscmi() {
-        for (i in kosci.indices) {
-            if (kostkaDostepna[i]) {
-                wartosciKosci[i] = Random.nextInt(1, 7)   // 1..6 (górna granica wyłączna)
-            }
-            kosci[i].setImageResource(obrazyKosci[wartosciKosci[i]])
-        }
+    fun polub() {
+        liczbaPolubien++
+        pokazPolubienia()
+    }
 
-        val punkty = policzPunkty(wartosciKosci)
-        napisWynikRzutu.text = "Wynik tego losowania: $punkty"
+    fun usunPolubienie() {
+        if (liczbaPolubien > 0) {
+            liczbaPolubien--
+        }
+        pokazPolubienia()
+    }
+
+    fun pokazPolubienia() {
+        napisPolubienia.text = "$liczbaPolubien polubień"
+    }
+
+    // rzucają tylko dostępne kości
+    fun rzucKoscmi() {
+        for (i in 0 until obrazy.size) {
+            if (dostepne[i]) {
+                wylosowane[i] = (1..6).random()
+            }
+            obrazy[i].setImageResource(grafikiKosci[wylosowane[i]])
+        }
+        val punkty = policzPunkty(wylosowane)
         wynikGry += punkty
+        napisWynikRzutu.text = "Wynik tego losowania: $punkty"
         napisWynikGry.text = "Wynik gry: $wynikGry"
     }
 
     // 24.06: suma oczek tych wartości, które wypadły co najmniej 2 razy
-    // (26.01 chce zwykłą sumę -> zamień ciało na: return kostki.sum())
-    private fun policzPunkty(kostki: IntArray): Int {
-        var punkty = 0
-        for (oczka in 1..6) {
-            val ile = kostki.count { it == oczka }
-            if (ile >= 2) {
-                punkty += ile * oczka
+    fun policzPunkty(liczby: IntArray): Int {
+        var suma = 0
+        for (wartosc in 1..6) {
+            var ileRazy = 0
+            for (liczba in liczby) {
+                if (liczba == wartosc) {
+                    ileRazy++
+                }
+            }
+            if (ileRazy >= 2) {
+                suma += wartosc * ileRazy
             }
         }
-        return punkty
+        return suma
     }
 
-    private fun resetujWynik() {
-        for (i in kosci.indices) {
-            wartosciKosci[i] = 0
-            kostkaDostepna[i] = true
-            kosci[i].alpha = 1.0f
-            kosci[i].setImageResource(obrazyKosci[0])
+    fun zmienDostepnosc(numer: Int) {
+        dostepne[numer] = !dostepne[numer]
+        if (dostepne[numer]) {
+            obrazy[numer].alpha = 1.0f
+        } else {
+            obrazy[numer].alpha = 0.5f
+        }
+    }
+
+    fun resetujWynik() {
+        for (i in 0 until obrazy.size) {
+            wylosowane[i] = 0
+            dostepne[i] = true
+            obrazy[i].alpha = 1.0f
+            obrazy[i].setImageResource(grafikiKosci[0])
         }
         wynikGry = 0
         napisWynikRzutu.text = "Wynik tego losowania: 0"

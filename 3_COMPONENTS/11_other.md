@@ -23,7 +23,9 @@ import java.util.Date
 ```kotlin
 // W onCreate (pod blokiem insets)
 val format = SimpleDateFormat("dd.MM.yyyy HH:mm")
-findViewById<TextView>(R.id.napisData).text = "Dodano: ${format.format(Date())}"
+val teraz = format.format(Date())
+val napisData = findViewById<TextView>(R.id.napisData)
+napisData.text = "Dodano: $teraz"
 ```
 
 ### OTH-02 · Change the page background from code
@@ -46,16 +48,29 @@ import android.widget.Button
 ```
 
 ```kotlin
+// POLA (nad onCreate)
+lateinit var strona: View
+```
+
+```kotlin
 // W onCreate (pod blokiem insets)
+strona = findViewById(R.id.main)
 val przyciskTlo = findViewById<Button>(R.id.przyciskTlo)
 przyciskTlo.setOnClickListener {
-    findViewById<View>(R.id.main).setBackgroundColor(Color.parseColor("#90EE90"))
+    zmienTlo()
+}
+```
+
+```kotlin
+// FUNKCJE (pod onCreate)
+fun zmienTlo() {
+    strona.setBackgroundColor(Color.parseColor("#90EE90"))
 }
 ```
 
 ### OTH-03 · Countdown timer
 
-Use for: games with a time limit. The two functions run every second and at the end.
+Use for: games with a time limit. `onTick` runs every second, `onFinish` at the end. The button is off while the timer runs, so it can't be started twice.
 
 ```xml
 <Button
@@ -82,12 +97,13 @@ import android.widget.TextView
 ```kotlin
 // POLA (nad onCreate)
 lateinit var napisCzas: TextView
+lateinit var przyciskStart: Button
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
 napisCzas = findViewById(R.id.napisCzas)
-val przyciskStart = findViewById<Button>(R.id.przyciskStart)
+przyciskStart = findViewById(R.id.przyciskStart)
 przyciskStart.setOnClickListener {
     odliczaj()
 }
@@ -96,13 +112,16 @@ przyciskStart.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun odliczaj() {
+    przyciskStart.isEnabled = false
     object : CountDownTimer(10000, 1000) {
         override fun onTick(pozostalo: Long) {
-            napisCzas.text = (pozostalo / 1000).toString()
+            val sekundy = pozostalo / 1000
+            napisCzas.text = "$sekundy"
         }
 
         override fun onFinish() {
             napisCzas.text = "Koniec!"
+            przyciskStart.isEnabled = true
         }
     }.start()
 }

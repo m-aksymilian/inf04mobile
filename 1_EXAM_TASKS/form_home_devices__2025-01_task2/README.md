@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheets: [25.01 SG](exam_sheet_2025-01_task2_SG.pdf), [25.06 SD](exam_sheet_2025-06_task1_SD.pdf) · Keys: [25.01 SG](grading_key_2025-01_task2_SG.pdf), [25.06 SD](grading_key_2025-06_task1_SD.pdf)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/urzadzenia/MainActivity.kt) · images `pralka.jpg`, `odkurzacz.jpg` from `pliki4.zip` (password `Int3rn3tOfThingS`) → `res/drawable`
 

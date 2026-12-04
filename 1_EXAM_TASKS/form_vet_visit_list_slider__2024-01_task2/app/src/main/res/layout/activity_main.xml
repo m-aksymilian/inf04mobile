@@ -30,7 +30,7 @@
         android:text="Gatunek"
         android:textColor="#000000" />
 
-    <!-- wrap_content: the list is as high as its items (don't put it in a ScrollView) -->
+    <!-- wrap_content: lista ma wysokość swoich elementów (nie wkładaj jej do ScrollView) -->
     <ListView
         android:id="@+id/listaGatunkow"
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
         android:choiceMode="singleChoice"
         android:listSelector="#2E8B57" />
 
-    <!-- nested horizontal layout for the age controls -->
+    <!-- zagnieżdżony rozkład poziomy dla wieku -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -65,8 +65,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:max="20"
-            android:progress="0" />
+            android:max="20" />
     </LinearLayout>
 
     <EditText

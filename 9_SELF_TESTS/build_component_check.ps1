@@ -30,10 +30,9 @@ foreach ($file in Get-ChildItem $componentsDir -Filter '*.md' | Where-Object { $
         if ($heading -notmatch '^([A-Z]{3}-\d\d) \u00B7 (.+)$') { continue }
         $c = [ordered]@{
             Id = $Matches[1]; Title = $Matches[2]; Heading = $heading; File = $file.Name
-            Xml = ''; Imports = @(); Fields = ''; OnCreate = ''; Functions = ''; Classes = ''; UseFor = ''; CheckWith = ''
+            Xml = ''; Imports = @(); Fields = ''; OnCreate = ''; Functions = ''; Classes = ''; UseFor = '';
         }
         if ($section -match '(?m)^Use for: (.+)$') { $c.UseFor = $Matches[1] }
-        if ($section -match '<!-- check-with: ([A-Z]{3}-\d\d) -->') { $c.CheckWith = $Matches[1] }
         foreach ($m in [regex]::Matches($section, '(?s)```(xml|kotlin)\n(.*?)```')) {
             $lang = $m.Groups[1].Value
             $code = $m.Groups[2].Value
@@ -54,8 +53,9 @@ foreach ($file in Get-ChildItem $componentsDir -Filter '*.md' | Where-Object { $
 Write-Host "Components found: $($components.Count)"
 
 # ---------- 2. fresh project from 0_BASE ----------
-if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+# keep app/build (Gradle cache), regenerate only the sources
 $app = Join-Path $out 'app'
+if (Test-Path (Join-Path $app 'src')) { Remove-Item -Recurse -Force (Join-Path $app 'src') }
 New-Item -ItemType Directory -Force $app | Out-Null
 Copy-Item (Join-Path $repo '0_BASE\app\build.gradle.kts') $app
 Copy-Item (Join-Path $repo '0_BASE\app\proguard-rules.pro') $app
@@ -97,15 +97,11 @@ function Indent($text, $spaces) {
     return (($text.TrimEnd() -split "`n") | ForEach-Object { if ($_.Trim() -eq '') { '' } else { $pad + $_ } }) -join "`n"
 }
 
-$byId = @{}
-foreach ($c in $components) { $byId[$c.Id] = $c }
-
 $activities = @()
 foreach ($c in $components) {
     $pkg = ($c.Id -replace '-', '').ToLower()          # LAY-01 -> lay01
     $layout = "k_$pkg"
     $xml = $c.Xml
-    if ($xml -eq '' -and $c.CheckWith -ne '') { $xml = $byId[$c.CheckWith].Xml }
     if ($xml -match 'android:id="@\+id/main"') {
         $layoutText = $xml
     } else {

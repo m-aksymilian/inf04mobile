@@ -69,7 +69,6 @@ import android.widget.TextView
 ```kotlin
 // POLA (nad onCreate)
 lateinit var napisWynik: TextView
-var liczba = 0
 ```
 
 ```kotlin
@@ -84,8 +83,8 @@ przyciskZmien.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun zmienNapis() {
-    liczba++
-    napisWynik.text = "$liczba polubień"
+    val imie = "Ewa"
+    napisWynik.text = "Witaj $imie"
 }
 ```
 
@@ -212,6 +211,7 @@ import android.widget.TextView
 
 ```kotlin
 // POLA (nad onCreate)
+var pokazany = false
 lateinit var napisUkryty: TextView
 ```
 
@@ -227,7 +227,8 @@ przyciskPokaz.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun pokazUkryj() {
-    if (napisUkryty.visibility == View.GONE) {
+    pokazany = !pokazany
+    if (pokazany) {
         napisUkryty.visibility = View.VISIBLE
     } else {
         napisUkryty.visibility = View.GONE

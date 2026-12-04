@@ -71,9 +71,8 @@ class MainActivity : AppCompatActivity() {
             punkty++
         }
 
-        if (numerPytania < pytania.size - 1) {
-            numerPytania++
-        } else {
+        numerPytania++
+        if (numerPytania == pytania.size) {
             numerPytania = 0
         }
         pokazPytanie()

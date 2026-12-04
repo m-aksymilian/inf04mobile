@@ -70,7 +70,8 @@ The mobile part of my INF.04 toolbox (siblings: `C--` console, `inf04-react` web
 | "obrazy mają wysokość 150", marginesy obrazów | [IMG-02](3_COMPONENTS/06_images.md#img-02--image-with-a-fixed-height-and-margins) | 25.01 |
 | "grafika odpowiadająca liczbie oczek" | [IMG-03](3_COMPONENTS/06_images.md#img-03--change-the-image-from-code-index--number-of-pips) | 24.06, 26.01 |
 | "kliknięcie obrazu → przezroczystość 50%" | [IMG-04](3_COMPONENTS/06_images.md#img-04--click-on-an-image--50-transparency--back-to-100) | 26.01 |
-| "pięć obrazów wypełniających szerokość" | [IMG-05](3_COMPONENTS/06_images.md#img-05--row-of-5-images-equal-width-white-background) + [IMG-06](3_COMPONENTS/06_images.md#img-06--array-of-images--a-loop-click-handler-per-image) | 24.06 |
+| "pięć obrazów wypełniających szerokość", klik na każdy obraz | [IMG-05](3_COMPONENTS/06_images.md#img-05--row-of-5-images-in-a-list--a-click-handler-for-each) | 24.06, 26.01 |
+| gra w kości: 5 obrazów + rzut + suma (całość) | [IMG-06](3_COMPONENTS/06_images.md#img-06--roll-5-dice-and-show-their-images-complete) | 24.06, 26.01 |
 | obrazy w dwóch rzędach 2 + 3 | [IMG-07](3_COMPONENTS/06_images.md#img-07--images-in-two-centered-rows-2--3) | 26.01 |
 | "losowanych jest 5 liczb 1..6", "suma oczek" | [RND-02](3_COMPONENTS/07_random.md#rnd-02--roll-5-dice-into-an-array--sum-of-pips) | 24.06, 26.01 |
 | "suma oczek wartości wylosowanych ≥ 2 razy" | [RND-03](3_COMPONENTS/07_random.md#rnd-03--points-sum-of-the-values-that-came-up-at-least-twice) | 24.06 |
@@ -106,7 +107,7 @@ The mobile part of my INF.04 toolbox (siblings: `C--` console, `inf04-react` web
 - [ ] UI written in **XML** (not Compose) and contains the required controls
 - [ ] **LinearLayout** vertical, with a **nested horizontal** one where the sheet says "zagłębiony / zagnieżdżony rozkład horyzontalny"
 - [ ] Exact texts, hints, colors (`#RRGGBB` from the sheet), "większa czcionka", bold, centered, margins
-- [ ] Button handled by `setOnClickListener` (or `android:onClick`) **calling a function**; at least one control read through `findViewById`
+- [ ] Button handled by `setOnClickListener` **calling a function**; at least one control read through `findViewById`
 - [ ] Data in a **collection** (array / `ArrayList`) when the sheet says so; the code works on **all** elements (loop / `.size`, never a hard-coded 3)
 - [ ] **Initial state** exactly like the illustration ("0 polubień", "Wynik gry: 0", `kosc0`, "Numer prania: nie podano", 3 notes from `dane.txt`)
 - [ ] Runs in the emulator **with a screenshot**. Doesn't build? Then a screenshot of the error list + the IDE still earns the "attempt" points
@@ -119,11 +120,11 @@ The mobile part of my INF.04 toolbox (siblings: `C--` console, `inf04-react` web
 - **`android:background` on a Button does nothing** (Material3). Use `android:backgroundTint="#D2691E"`. On TextView / LinearLayout / EditText, `background` works.
 - **Padding on the root disappears.** The base code (`v.setPadding(...)` in the insets block) overwrites it. Put the padding on an **inner** LinearLayout (LAY-02), or use `layout_margin` on the elements.
 - **Don't delete `android:id="@+id/main"`** from the root, or the app crashes at start ("App keeps stopping").
-- **Dark-mode emulator → white text on your light background.** Set `textColor` explicitly, or in `res/values/themes.xml` change `Theme.Material3.DayNight.NoActionBar` → `Theme.Material3.Light.NoActionBar` (done in every project here).
+- **Dark-mode emulator → white text on your light background.** Set `textColor` explicitly, or change `Theme.Material3.DayNight.NoActionBar` → `Theme.Material3.Light.NoActionBar` in **both** `res/values/themes.xml` **and** `res/values-night/themes.xml` (the night file wins on a dark emulator; done in every project here).
 - **`ListView` inside `ScrollView` shows one row.** Don't nest them.
 - **Numbers from a field:** `pole.text.toString().toIntOrNull()` gives `null` for an empty value, while `toInt()` **crashes** on "".
 - **Writing to a field:** `pole.setText("...")`, not `pole.text = "..."`.
-- **Random 1..6** = `Random.nextInt(1, 7)`, because the upper bound is excluded.
+- **Random 1..6** = `(1..6).random()`: both ends included, no import. (The older `Random.nextInt(1, 7)` excludes the upper bound, which is easy to get wrong.)
 - **List doesn't refresh** after `lista.add(x)`: call `adapter.notifyDataSetChanged()`.
 - **`>>` in XML** must be `&gt;&gt;` (`<` → `&lt;`, `&` → `&amp;`).
 - **`textSize`**: in XML write `40sp`. In code, `textSize = 40f` (a Float, already sp).
@@ -194,5 +195,5 @@ val lista = ArrayList<String>()                // kolekcja, do której można do
 for (i in 0 until napisy.size) { }             // pętla po indeksach
 for (napis in napisy) { }                      // pętla po elementach
 if (a > 0 && b > 0) { } else if (a == 0) { } else { }
-Random.nextInt(1, 7)                           // 1..6  (import kotlin.random.Random)
+(1..6).random()                                // losowa liczba 1..6 (bez importu)
 ```

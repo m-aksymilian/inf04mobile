@@ -4,6 +4,8 @@
 
 Images from the exam archive go into `app/src/main/res/drawable` (paste them onto the `drawable` folder in the Project view). Names: **lowercase letters, digits and `_` only** (`kosc1.png` works, `Kosc-1.png` breaks the build). In XML: `@drawable/kosc1`. In code: `R.drawable.kosc1`. Never write the extension.
 
+Names used below: `grafikiKosci` = the **files** (`R.drawable.…`), `obrazy` = the **ImageViews** on the screen.
+
 ### IMG-01 · Image across the full width
 
 Use for: "obraz wypełnia całą szerokość strony" (22.06). `adjustViewBounds` keeps the proportions.
@@ -13,7 +15,6 @@ Use for: "obraz wypełnia całą szerokość strony" (22.06). `adjustViewBounds`
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:adjustViewBounds="true"
-    android:scaleType="fitXY"
     android:src="@drawable/obraz" />
 ```
 
@@ -36,7 +37,7 @@ Use for: "obrazy mają wysokość 150", "marginesy lewy, prawy i dolny 20, górn
 
 ### IMG-03 · Change the image from code (index = number of pips)
 
-Use for: "w kontrolce obrazu wyświetlana jest grafika odpowiadająca liczbie oczek". The trick: an array of `R.drawable.*` where **index 0 = start image, 1..6 = pips**.
+Use for: "w kontrolce obrazu wyświetlana jest grafika odpowiadająca liczbie oczek". The trick: an array of `R.drawable.*` where **index 0 = start image, 1..6 = pips**, so `grafikiKosci[3]` is the picture with 3 pips.
 
 ```xml
 <ImageView
@@ -62,7 +63,7 @@ import android.widget.ImageView
 
 ```kotlin
 // POLA (nad onCreate)
-val obrazyKosci = arrayOf(
+val grafikiKosci = arrayOf(
     R.drawable.kosc0,
     R.drawable.kosc1,
     R.drawable.kosc2,
@@ -86,7 +87,7 @@ przyciskPokazTrzy.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun pokazOczka(liczbaOczek: Int) {
-    obrazKosc.setImageResource(obrazyKosci[liczbaOczek])
+    obrazKosc.setImageResource(grafikiKosci[liczbaOczek])
 }
 ```
 
@@ -134,9 +135,9 @@ fun zmienPrzezroczystosc() {
 }
 ```
 
-### IMG-05 · Row of 5 images, equal width, white background
+### IMG-05 · Row of 5 images in a list + a click handler for each
 
-Use for: "pięć obrazów … wypełniały całą szerokość rozkładu, nie stykały się" (24.06: height 60, margin 9).
+Use for: "pięć obrazów … wypełniały całą szerokość rozkładu, nie stykały się" (24.06: height 60, margin 9), and "kliknięcie na dowolny obraz" (26.01). The ImageViews go into a list once, and after that a loop does the same thing for every image. Inside the `for`, every image remembers its own `i`.
 
 ```xml
 <LinearLayout
@@ -187,11 +188,6 @@ Use for: "pięć obrazów … wypełniały całą szerokość rozkładu, nie sty
 </LinearLayout>
 ```
 
-### IMG-06 · Array of images + a loop (click handler per image)
-
-Use for: 5 dice, any "dla wszystkich obrazów". Put the views in an array once and use a loop everywhere after that. Inside `for`, every image remembers its own `i`. Needs the XML of IMG-05.
-<!-- check-with: IMG-05 -->
-
 ```kotlin
 // IMPORTY
 import android.widget.ImageView
@@ -199,18 +195,16 @@ import android.widget.ImageView
 
 ```kotlin
 // POLA (nad onCreate)
-lateinit var obrazy: Array<ImageView>
+val obrazy = ArrayList<ImageView>()
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
-obrazy = arrayOf(
-    findViewById(R.id.obraz1),
-    findViewById(R.id.obraz2),
-    findViewById(R.id.obraz3),
-    findViewById(R.id.obraz4),
-    findViewById(R.id.obraz5)
-)
+obrazy.add(findViewById(R.id.obraz1))
+obrazy.add(findViewById(R.id.obraz2))
+obrazy.add(findViewById(R.id.obraz3))
+obrazy.add(findViewById(R.id.obraz4))
+obrazy.add(findViewById(R.id.obraz5))
 for (i in 0 until obrazy.size) {
     obrazy[i].setOnClickListener {
         kliknietoObraz(i)
@@ -222,6 +216,122 @@ for (i in 0 until obrazy.size) {
 // FUNKCJE (pod onCreate)
 fun kliknietoObraz(numer: Int) {
     obrazy[numer].setImageResource(R.drawable.kosc6)
+}
+```
+
+### IMG-06 · Roll 5 dice and show their images (complete)
+
+Use for: 24.06 and 26.01 dice games, in one piece: 5 images + button + sum. For the 24.06 points rule add RND-03, and for "click → 50%" add IMG-04's idea inside the loop of IMG-05.
+
+```xml
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/obrazKosc1"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="9dp"
+        android:layout_weight="1"
+        android:src="@drawable/kosc0" />
+
+    <ImageView
+        android:id="@+id/obrazKosc2"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="9dp"
+        android:layout_weight="1"
+        android:src="@drawable/kosc0" />
+
+    <ImageView
+        android:id="@+id/obrazKosc3"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="9dp"
+        android:layout_weight="1"
+        android:src="@drawable/kosc0" />
+
+    <ImageView
+        android:id="@+id/obrazKosc4"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="9dp"
+        android:layout_weight="1"
+        android:src="@drawable/kosc0" />
+
+    <ImageView
+        android:id="@+id/obrazKosc5"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="9dp"
+        android:layout_weight="1"
+        android:src="@drawable/kosc0" />
+</LinearLayout>
+
+<Button
+    android:id="@+id/przyciskRzucKoscmi"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:text="RZUĆ KOŚĆMI" />
+
+<TextView
+    android:id="@+id/napisSumaOczek"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:text="Suma: 0" />
+```
+
+```kotlin
+// IMPORTY
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+```
+
+```kotlin
+// POLA (nad onCreate)
+val grafikiKosci = arrayOf(
+    R.drawable.kosc0,
+    R.drawable.kosc1,
+    R.drawable.kosc2,
+    R.drawable.kosc3,
+    R.drawable.kosc4,
+    R.drawable.kosc5,
+    R.drawable.kosc6
+)
+val wylosowane = IntArray(5)
+val obrazy = ArrayList<ImageView>()
+lateinit var napisSumaOczek: TextView
+```
+
+```kotlin
+// W onCreate (pod blokiem insets)
+obrazy.add(findViewById(R.id.obrazKosc1))
+obrazy.add(findViewById(R.id.obrazKosc2))
+obrazy.add(findViewById(R.id.obrazKosc3))
+obrazy.add(findViewById(R.id.obrazKosc4))
+obrazy.add(findViewById(R.id.obrazKosc5))
+napisSumaOczek = findViewById(R.id.napisSumaOczek)
+val przyciskRzucKoscmi = findViewById<Button>(R.id.przyciskRzucKoscmi)
+przyciskRzucKoscmi.setOnClickListener {
+    rzucKoscmi()
+}
+```
+
+```kotlin
+// FUNKCJE (pod onCreate)
+fun rzucKoscmi() {
+    var suma = 0
+    for (i in 0 until obrazy.size) {
+        wylosowane[i] = (1..6).random()
+        obrazy[i].setImageResource(grafikiKosci[wylosowane[i]])
+        suma += wylosowane[i]
+    }
+    napisSumaOczek.text = "Suma: $suma"
 }
 ```
 

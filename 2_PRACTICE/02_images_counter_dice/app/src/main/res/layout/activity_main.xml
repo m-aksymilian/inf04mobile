@@ -121,7 +121,7 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:id="@+id/kosc1"
+                android:id="@+id/obrazKosc1"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_margin="9dp"
@@ -130,7 +130,7 @@
                 android:src="@drawable/kosc0" />
 
             <ImageView
-                android:id="@+id/kosc2"
+                android:id="@+id/obrazKosc2"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_margin="9dp"
@@ -139,7 +139,7 @@
                 android:src="@drawable/kosc0" />
 
             <ImageView
-                android:id="@+id/kosc3"
+                android:id="@+id/obrazKosc3"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_margin="9dp"
@@ -148,7 +148,7 @@
                 android:src="@drawable/kosc0" />
 
             <ImageView
-                android:id="@+id/kosc4"
+                android:id="@+id/obrazKosc4"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_margin="9dp"
@@ -157,7 +157,7 @@
                 android:src="@drawable/kosc0" />
 
             <ImageView
-                android:id="@+id/kosc5"
+                android:id="@+id/obrazKosc5"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_margin="9dp"

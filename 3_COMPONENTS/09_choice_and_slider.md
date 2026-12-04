@@ -241,8 +241,7 @@ Use for: "suwak… wartość wyświetla się w polu tekstowym obok suwaka" (24.0
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:max="20"
-        android:progress="0" />
+        android:max="20" />
 </LinearLayout>
 ```
 
@@ -263,7 +262,7 @@ napisWartosc = findViewById(R.id.napisWartosc)
 val suwak = findViewById<SeekBar>(R.id.suwak)
 suwak.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-        napisWartosc.text = progress.toString()
+        pokazWartosc(progress)
     }
 
     override fun onStartTrackingTouch(seekBar: SeekBar?) {
@@ -274,26 +273,33 @@ suwak.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
 })
 ```
 
+```kotlin
+// FUNKCJE (pod onCreate)
+fun pokazWartosc(wartosc: Int) {
+    napisWartosc.text = "$wartosc"
+}
+```
+
 ### CHO-06 · Slider changes the font size
 
 Use for: 23.06 "rozmiar czcionki cytatu jest zmieniany na aktualną wartość suwaka".
 
 ```xml
 <TextView
-    android:id="@+id/napisRozmiarSuwaka"
+    android:id="@+id/napisRozmiar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:text="Rozmiar: "
     android:textSize="22sp" />
 
 <SeekBar
-    android:id="@+id/suwakCzcionki"
+    android:id="@+id/suwakRozmiar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:max="40" />
 
 <TextView
-    android:id="@+id/napisCytatSuwaka"
+    android:id="@+id/napisCytat"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:text="Dzień dobry" />
@@ -307,19 +313,18 @@ import android.widget.TextView
 
 ```kotlin
 // POLA (nad onCreate)
-lateinit var napisRozmiarSuwaka: TextView
-lateinit var napisCytatSuwaka: TextView
+lateinit var napisRozmiar: TextView
+lateinit var napisCytat: TextView
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
-napisRozmiarSuwaka = findViewById(R.id.napisRozmiarSuwaka)
-napisCytatSuwaka = findViewById(R.id.napisCytatSuwaka)
-val suwakCzcionki = findViewById<SeekBar>(R.id.suwakCzcionki)
-suwakCzcionki.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+napisRozmiar = findViewById(R.id.napisRozmiar)
+napisCytat = findViewById(R.id.napisCytat)
+val suwakRozmiar = findViewById<SeekBar>(R.id.suwakRozmiar)
+suwakRozmiar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-        napisRozmiarSuwaka.text = "Rozmiar: $progress"
-        napisCytatSuwaka.textSize = progress.toFloat()
+        zmienRozmiar(progress)
     }
 
     override fun onStartTrackingTouch(seekBar: SeekBar?) {
@@ -328,6 +333,14 @@ suwakCzcionki.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListene
     override fun onStopTrackingTouch(seekBar: SeekBar?) {
     }
 })
+```
+
+```kotlin
+// FUNKCJE (pod onCreate)
+fun zmienRozmiar(rozmiar: Int) {
+    napisRozmiar.text = "Rozmiar: $rozmiar"
+    napisCytat.textSize = rozmiar.toFloat()
+}
 ```
 
 ### CHO-07 · Change the slider's maximum from code

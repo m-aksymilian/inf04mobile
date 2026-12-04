@@ -21,17 +21,17 @@ class WidokTest {
 
     @Test
     fun punktyKolejnePytanieIPowrot() {
-        onView(withId(R.id.trescPytania)).check(matches(withText("Które to schronisko?")))
-        onView(withId(R.id.odpowiedz2)).perform(click())          // correct
+        onView(withId(R.id.napisPytanie)).check(matches(withText("Które to schronisko?")))
+        onView(withId(R.id.odpowiedzB)).perform(click())          // correct
         onView(withId(R.id.przyciskDalej)).perform(click())
-        onView(withId(R.id.trescPytania)).check(matches(withText("Zwierzę na zdjęciu to")))
-        onView(withId(R.id.odpowiedz1)).check(matches(isNotChecked()))
-        onView(withId(R.id.odpowiedz2)).check(matches(isNotChecked()))
-        onView(withId(R.id.odpowiedz3)).check(matches(isNotChecked()))
-        onView(withId(R.id.odpowiedz3)).perform(click())          // wrong
+        onView(withId(R.id.napisPytanie)).check(matches(withText("Zwierzę na zdjęciu to")))
+        onView(withId(R.id.odpowiedzA)).check(matches(isNotChecked()))
+        onView(withId(R.id.odpowiedzB)).check(matches(isNotChecked()))
+        onView(withId(R.id.odpowiedzC)).check(matches(isNotChecked()))
+        onView(withId(R.id.odpowiedzC)).perform(click())          // wrong
         onView(withId(R.id.przyciskDalej)).perform(click())
         onView(withId(R.id.przyciskDalej)).perform(click())       // last -> first
-        onView(withId(R.id.trescPytania)).check(matches(withText("Które to schronisko?")))
+        onView(withId(R.id.napisPytanie)).check(matches(withText("Które to schronisko?")))
         regula.scenario.onActivity { assertEquals(1, it.punkty) }
     }
 }

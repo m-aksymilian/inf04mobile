@@ -28,7 +28,7 @@
         android:backgroundTint="#D2691E"
         android:text="RZUĆ KOŚĆMI" />
 
-    <!-- nested horizontal layout for the five images -->
+    <!-- zagnieżdżony rozkład poziomy dla pięciu obrazów -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

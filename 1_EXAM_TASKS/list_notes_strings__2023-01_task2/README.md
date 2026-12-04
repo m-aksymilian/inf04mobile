@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheets: [SG](exam_sheet_2023-01_task2_SG.pdf), [SD](exam_sheet_2023-01_task1_SD.pdf), [AG](exam_sheet_2023-01_task2_AG.pdf) · Keys: [SG](grading_key_2023-01_task2_SG.xlsx), [SD](grading_key_2023-01_task1_SD.xlsx)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/notatki/MainActivity.kt) · no images
 

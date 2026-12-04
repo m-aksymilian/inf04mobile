@@ -41,7 +41,7 @@ Use for: 21.06 / 22.01 "Rejestruj konto". `textPassword` hides the characters. T
     android:inputType="textPassword" />
 
 <EditText
-    android:id="@+id/polePowtorz"
+    android:id="@+id/polePowtorzHaslo"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:hint="powtórz hasło"
@@ -73,7 +73,7 @@ import android.widget.TextView
 // POLA (nad onCreate)
 lateinit var poleEmail: EditText
 lateinit var poleHaslo: EditText
-lateinit var polePowtorz: EditText
+lateinit var polePowtorzHaslo: EditText
 lateinit var napisKomunikat: TextView
 ```
 
@@ -81,7 +81,7 @@ lateinit var napisKomunikat: TextView
 // W onCreate (pod blokiem insets)
 poleEmail = findViewById(R.id.poleEmail)
 poleHaslo = findViewById(R.id.poleHaslo)
-polePowtorz = findViewById(R.id.polePowtorz)
+polePowtorzHaslo = findViewById(R.id.polePowtorzHaslo)
 napisKomunikat = findViewById(R.id.napisKomunikat)
 val przyciskZatwierdz = findViewById<Button>(R.id.przyciskZatwierdz)
 przyciskZatwierdz.setOnClickListener {
@@ -94,10 +94,10 @@ przyciskZatwierdz.setOnClickListener {
 fun zatwierdz() {
     val email = poleEmail.text.toString()
     val haslo = poleHaslo.text.toString()
-    val powtorzone = polePowtorz.text.toString()
+    val powtorzoneHaslo = polePowtorzHaslo.text.toString()
     if (!email.contains("@")) {
         napisKomunikat.text = "Nieprawidłowy adres e-mail"
-    } else if (haslo != powtorzone) {
+    } else if (haslo != powtorzoneHaslo) {
         napisKomunikat.text = "Hasła się różnią"
     } else {
         napisKomunikat.text = "Witaj $email"
@@ -235,7 +235,7 @@ fun oblicz() {
 
 ### INP-05 · Time field with a start value 16:00
 
-Use for: "pole dedykowane do zapisu czasu z wartością początkową 16:00" (24.01). Read it like any field.
+Use for: "pole dedykowane do zapisu czasu z wartością początkową 16:00" (24.01). Read it like any edit field: `val czas = poleCzas.text.toString()` (field + `findViewById` as in INP-03).
 
 ```xml
 <EditText
@@ -244,11 +244,6 @@ Use for: "pole dedykowane do zapisu czasu z wartością początkową 16:00" (24.
     android:layout_height="wrap_content"
     android:inputType="time"
     android:text="16:00" />
-```
-
-```kotlin
-// W onCreate (pod blokiem insets)
-// odczyt (np. w funkcji przycisku): val czas = poleCzas.text.toString()
 ```
 
 ### INP-06 · Empty-field check + clearing the field

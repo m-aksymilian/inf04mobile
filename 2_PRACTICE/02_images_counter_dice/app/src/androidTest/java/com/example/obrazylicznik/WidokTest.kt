@@ -32,13 +32,13 @@ class WidokTest {
 
     @Test
     fun rzutBlokadaIReset() {
-        onView(withId(R.id.kosc1)).perform(scrollTo(), click())
-        regula.scenario.onActivity { assertEquals(0.5f, it.findViewById<ImageView>(R.id.kosc1).alpha) }
+        onView(withId(R.id.obrazKosc1)).perform(scrollTo(), click())
+        regula.scenario.onActivity { assertEquals(0.5f, it.findViewById<ImageView>(R.id.obrazKosc1).alpha) }
         onView(withId(R.id.przyciskRzut)).perform(scrollTo(), click())
         onView(withId(R.id.napisWynikGry)).check(matches(withText(startsWith("Wynik gry: "))))
         onView(withId(R.id.przyciskReset)).perform(scrollTo(), click())
         onView(withId(R.id.napisWynikRzutu)).check(matches(withText("Wynik tego losowania: 0")))
         onView(withId(R.id.napisWynikGry)).check(matches(withText("Wynik gry: 0")))
-        regula.scenario.onActivity { assertEquals(1.0f, it.findViewById<ImageView>(R.id.kosc1).alpha) }
+        regula.scenario.onActivity { assertEquals(1.0f, it.findViewById<ImageView>(R.id.obrazKosc1).alpha) }
     }
 }

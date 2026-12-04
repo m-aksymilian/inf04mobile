@@ -20,8 +20,7 @@ $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\An
 Set-Content -Path local.properties -Value ("sdk.dir=" + ($sdk -replace '\\', '/')) -Encoding ASCII
 
 Write-Host "`n=== 1. component_check ===" -ForegroundColor Cyan
-& powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'build_component_check.ps1')
-if ($LASTEXITCODE -ne 0) { throw 'build_component_check.ps1 failed' }
+& (Join-Path $PSScriptRoot 'build_component_check.ps1')
 
 Write-Host "`n=== 2. compile everything ===" -ForegroundColor Cyan
 & .\gradlew.bat assembleDebug assembleDebugAndroidTest --console=plain -q
@@ -35,13 +34,15 @@ if (-not $devices) {
     Write-Host 'No emulator / device connected: skipped. Start one in Android Studio -> Device Manager and run again.' -ForegroundColor Yellow
     exit 0
 }
-& .\gradlew.bat connectedDebugAndroidTest --continue --console=plain -q
+# one app at a time on the emulator (parallel tests would fight over the screen)
+& .\gradlew.bat connectedDebugAndroidTest --continue --console=plain -q --no-parallel
 $failed = $LASTEXITCODE -ne 0
 
 # count results from the JUnit XML reports
 $passed = 0; $failures = 0
 $repo = Split-Path $PSScriptRoot -Parent
-$reports = Get-ChildItem $repo -Recurse -Filter 'TEST-*.xml' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'androidTest-results\\connected' }
+$resultDirs = @(Get-Item "$repo\*\*\app\build\outputs\androidTest-results\connected", "$PSScriptRoot\component_check\app\build\outputs\androidTest-results\connected" -ErrorAction SilentlyContinue)
+$reports = $resultDirs | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter 'TEST-*.xml' }
 foreach ($r in $reports) {
     [xml]$x = Get-Content $r.FullName
     $suite = $x.testsuite

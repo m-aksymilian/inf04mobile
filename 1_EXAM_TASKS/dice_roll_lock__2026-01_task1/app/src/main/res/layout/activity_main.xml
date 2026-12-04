@@ -9,7 +9,7 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- 2 dice in the first row, 3 in the second (like the sheet) -->
+    <!-- 2 kości w pierwszym rzędzie, 3 w drugim (jak w arkuszu) -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

@@ -64,40 +64,65 @@ fun kliknietoOk() {
 }
 ```
 
-### BTN-03 · Click set in XML (`android:onClick`)
+### BTN-03 · Reset button: everything back to the start state
 
-Use for: the alternative when you prefer XML. The function **must** be public and take `view: View`. No `findViewById` is needed for the button.
+Use for: "RESETUJ WYNIK", "wyczyść", "napisy wracają do stanu początkowego" (24.06). The reset function writes the same values the XML starts with.
 
 ```xml
-<Button
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:onClick="przyciskKlikniety"
-    android:text="KLIKNIJ" />
-
 <TextView
-    android:id="@+id/napisKlikniecia"
+    android:id="@+id/napisPunkty"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="0" />
+    android:text="Wynik gry: 0" />
+
+<Button
+    android:id="@+id/przyciskDodajPunkt"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="+1" />
+
+<Button
+    android:id="@+id/przyciskResetuj"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="RESETUJ WYNIK" />
 ```
 
 ```kotlin
 // IMPORTY
-import android.view.View
+import android.widget.Button
 import android.widget.TextView
 ```
 
 ```kotlin
 // POLA (nad onCreate)
-var liczbaKlikniec = 0
+var punkty = 0
+lateinit var napisPunkty: TextView
+```
+
+```kotlin
+// W onCreate (pod blokiem insets)
+napisPunkty = findViewById(R.id.napisPunkty)
+val przyciskDodajPunkt = findViewById<Button>(R.id.przyciskDodajPunkt)
+val przyciskResetuj = findViewById<Button>(R.id.przyciskResetuj)
+przyciskDodajPunkt.setOnClickListener {
+    dodajPunkt()
+}
+przyciskResetuj.setOnClickListener {
+    resetuj()
+}
 ```
 
 ```kotlin
 // FUNKCJE (pod onCreate)
-fun przyciskKlikniety(view: View) {
-    liczbaKlikniec++
-    findViewById<TextView>(R.id.napisKlikniecia).text = liczbaKlikniec.toString()
+fun dodajPunkt() {
+    punkty++
+    napisPunkty.text = "Wynik gry: $punkty"
+}
+
+fun resetuj() {
+    punkty = 0
+    napisPunkty.text = "Wynik gry: 0"
 }
 ```
 
@@ -215,13 +240,17 @@ przyciskMinus.setOnClickListener {
 // FUNKCJE (pod onCreate)
 fun zwieksz() {
     licznik++
-    napisLicznik.text = "$licznik polubień"
+    pokazLicznik()
 }
 
 fun zmniejsz() {
     if (licznik > 0) {
         licznik--
     }
+    pokazLicznik()
+}
+
+fun pokazLicznik() {
     napisLicznik.text = "$licznik polubień"
 }
 ```
@@ -280,7 +309,7 @@ fun nastepnyNapis() {
 
 ### BTN-07 · One function for several buttons
 
-Use for: many buttons that do almost the same thing (colors, answers, digits). `when (view.id)` tells which one was clicked.
+Use for: many buttons that do almost the same thing (colors, answers, digits). Each button calls the same function and passes **its own value**.
 
 ```xml
 <Button
@@ -306,7 +335,6 @@ Use for: many buttons that do almost the same thing (colors, answers, digits). `
 ```kotlin
 // IMPORTY
 import android.graphics.Color
-import android.view.View
 import android.widget.Button
 import android.widget.TextView
 ```
@@ -319,21 +347,20 @@ lateinit var napisWybrany: TextView
 ```kotlin
 // W onCreate (pod blokiem insets)
 napisWybrany = findViewById(R.id.napisWybrany)
-findViewById<Button>(R.id.przyciskCzerwony).setOnClickListener { view ->
-    wybierzKolor(view)
+val przyciskCzerwony = findViewById<Button>(R.id.przyciskCzerwony)
+val przyciskZielony = findViewById<Button>(R.id.przyciskZielony)
+przyciskCzerwony.setOnClickListener {
+    wybierzKolor("#DC143C")
 }
-findViewById<Button>(R.id.przyciskZielony).setOnClickListener { view ->
-    wybierzKolor(view)
+przyciskZielony.setOnClickListener {
+    wybierzKolor("#2E8B57")
 }
 ```
 
 ```kotlin
 // FUNKCJE (pod onCreate)
-fun wybierzKolor(view: View) {
-    when (view.id) {
-        R.id.przyciskCzerwony -> napisWybrany.setBackgroundColor(Color.parseColor("#DC143C"))
-        R.id.przyciskZielony -> napisWybrany.setBackgroundColor(Color.parseColor("#2E8B57"))
-    }
+fun wybierzKolor(kolor: String) {
+    napisWybrany.setBackgroundColor(Color.parseColor(kolor))
 }
 ```
 

@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
 
         suwakWiek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                napisWiek.text = progress.toString()
+                pokazWiek(progress)
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) {
@@ -71,6 +71,10 @@ class MainActivity : AppCompatActivity() {
     fun wybierzGatunek(numer: Int) {
         wybranyGatunek = gatunki[numer]
         suwakWiek.max = maksymalnyWiek[numer]
+    }
+
+    fun pokazWiek(wiek: Int) {
+        napisWiek.text = "$wiek"
     }
 
     // wszystkie dane z formularza oddzielone przecinkami

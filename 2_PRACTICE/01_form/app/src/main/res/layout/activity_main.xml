@@ -77,7 +77,7 @@
 
     <!-- Obszar komunikatów, wyśrodkowany. Stan początkowy: autor + numer zdającego -->
     <TextView
-        android:id="@+id/komunikat"
+        android:id="@+id/napisKomunikat"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"

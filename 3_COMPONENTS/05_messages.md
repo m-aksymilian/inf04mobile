@@ -67,7 +67,6 @@ przyciskOkno.setOnClickListener {
 // FUNKCJE (pod onCreate)
 fun pokazOkno(tresc: String) {
     AlertDialog.Builder(this)
-        .setTitle("Komunikat")
         .setMessage(tresc)
         .setPositiveButton("OK", null)
         .show()

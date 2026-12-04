@@ -29,7 +29,7 @@
 
         <!-- treść pytania: większa czcionka, wyśrodkowana -->
         <TextView
-            android:id="@+id/trescPytania"
+            android:id="@+id/napisPytanie"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content">
 
             <RadioButton
-                android:id="@+id/odpowiedz1"
+                android:id="@+id/odpowiedzA"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:buttonTint="#FFFFFF"
@@ -53,7 +53,7 @@
                 android:textColor="#FFFFFF" />
 
             <RadioButton
-                android:id="@+id/odpowiedz2"
+                android:id="@+id/odpowiedzB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:buttonTint="#FFFFFF"
@@ -61,7 +61,7 @@
                 android:textColor="#FFFFFF" />
 
             <RadioButton
-                android:id="@+id/odpowiedz3"
+                android:id="@+id/odpowiedzC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:buttonTint="#FFFFFF"

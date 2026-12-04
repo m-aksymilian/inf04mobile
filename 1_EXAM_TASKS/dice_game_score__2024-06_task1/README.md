@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheets: [24.06 SG](exam_sheet_2024-06_task1_SG.pdf), [25.01 SD](exam_sheet_2025-01_task1_SD.pdf) · Keys: [24.06 SG](grading_key_2024-06_task1_SG.pdf), [25.01 SD](grading_key_2025-01_task1_SD.pdf)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/kosci/MainActivity.kt) · images `question.jpg`, `k1.jpg`…`k6.jpg` from `pliki1.zip` (password `Gra^Kosci5`) → `res/drawable`
 
@@ -23,4 +23,4 @@
 - [ ] RESETUJ zeroes both; runs, layout as illustration 3
 
 **Replace `00000000000` with your exam number.**
-Components: [IMG-05](../../3_COMPONENTS/06_images.md#img-05--row-of-5-images-equal-width-white-background), [IMG-03](../../3_COMPONENTS/06_images.md#img-03--change-the-image-from-code-index--number-of-pips), [RND-02](../../3_COMPONENTS/07_random.md#rnd-02--roll-5-dice-into-an-array--sum-of-pips), [RND-03](../../3_COMPONENTS/07_random.md#rnd-03--points-sum-of-the-values-that-came-up-at-least-twice), [BTN-01](../../3_COMPONENTS/04_buttons.md#btn-01--colored-centered-bold-button)
+Components: [IMG-06](../../3_COMPONENTS/06_images.md#img-06--roll-5-dice-and-show-their-images-complete), [IMG-05](../../3_COMPONENTS/06_images.md#img-05--row-of-5-images-in-a-list--a-click-handler-for-each), [IMG-03](../../3_COMPONENTS/06_images.md#img-03--change-the-image-from-code-index--number-of-pips), [RND-02](../../3_COMPONENTS/07_random.md#rnd-02--roll-5-dice-into-an-array--sum-of-pips), [RND-03](../../3_COMPONENTS/07_random.md#rnd-03--points-sum-of-the-values-that-came-up-at-least-twice), [BTN-01](../../3_COMPONENTS/04_buttons.md#btn-01--colored-centered-bold-button)

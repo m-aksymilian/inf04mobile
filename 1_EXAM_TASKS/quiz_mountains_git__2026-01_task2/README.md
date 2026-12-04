@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheet: [26.01 SG](exam_sheet_2026-01_task2_SG.pdf) · Key: [26.01 SG](grading_key_2026-01_task2_SG.pdf)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/quiz/MainActivity.kt) · [Pytanie.kt](app/src/main/java/com/example/quiz/Pytanie.kt) · images `zad1.jpg`, `zad2.jpg`, `zad3.jpg` from `zad2.7z` (password `?Quiz5`) → `res/drawable`
 

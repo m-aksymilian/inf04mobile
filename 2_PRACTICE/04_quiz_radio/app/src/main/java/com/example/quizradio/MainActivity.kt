@@ -12,45 +12,33 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-// jedno pytanie: treść, 3 odpowiedzi, indeks poprawnej (0..2), obraz z res/drawable
+// jedno pytanie: treść, 3 odpowiedzi, poprawna ('A', 'B' albo 'C'), obraz z res/drawable
 class Pytanie(
     val tresc: String,
-    val odpowiedzi: Array<String>,
-    val poprawna: Int,
+    val odpowiedzA: String,
+    val odpowiedzB: String,
+    val odpowiedzC: String,
+    val poprawna: Char,
     val obraz: Int
 )
 
 class MainActivity : AppCompatActivity() {
 
     // wszystkie pytania w kolekcji (treść skopiowana z pytania.txt)
-    private val pytania = listOf(
-        Pytanie(
-            "Które to schronisko?",
-            arrayOf("Na Rysiance.", "Na Wielkiej Raczy.", "Na Wielkiej Rycerzowej."),
-            1,
-            R.drawable.zad1
-        ),
-        Pytanie(
-            "Zwierzę na zdjęciu to",
-            arrayOf("owczarek.", "wilk.", "kozica."),
-            0,
-            R.drawable.zad2
-        ),
-        Pytanie(
-            "W oddali są widoczne",
-            arrayOf("Himalaje.", "Alpy.", "Tatry."),
-            2,
-            R.drawable.zad3
-        )
+    val pytania = arrayOf(
+        Pytanie("Które to schronisko?", "Na Rysiance.", "Na Wielkiej Raczy.", "Na Wielkiej Rycerzowej.", 'B', R.drawable.zad1),
+        Pytanie("Zwierzę na zdjęciu to", "owczarek.", "wilk.", "kozica.", 'A', R.drawable.zad2),
+        Pytanie("W oddali są widoczne", "Himalaje.", "Alpy.", "Tatry.", 'C', R.drawable.zad3)
     )
-    private var numerPytania = 0
+    var numerPytania = 0
     var punkty = 0
-        private set
 
-    private lateinit var obrazPytania: ImageView
-    private lateinit var trescPytania: TextView
-    private lateinit var grupaOdpowiedzi: RadioGroup
-    private lateinit var przyciskiOdpowiedzi: Array<RadioButton>
+    lateinit var obrazPytania: ImageView
+    lateinit var napisPytanie: TextView
+    lateinit var grupaOdpowiedzi: RadioGroup
+    lateinit var odpowiedzA: RadioButton
+    lateinit var odpowiedzB: RadioButton
+    lateinit var odpowiedzC: RadioButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,47 +51,50 @@ class MainActivity : AppCompatActivity() {
         }
 
         obrazPytania = findViewById(R.id.obrazPytania)
-        trescPytania = findViewById(R.id.trescPytania)
+        napisPytanie = findViewById(R.id.napisPytanie)
         grupaOdpowiedzi = findViewById(R.id.grupaOdpowiedzi)
-        przyciskiOdpowiedzi = arrayOf(
-            findViewById(R.id.odpowiedz1),
-            findViewById(R.id.odpowiedz2),
-            findViewById(R.id.odpowiedz3)
-        )
+        odpowiedzA = findViewById(R.id.odpowiedzA)
+        odpowiedzB = findViewById(R.id.odpowiedzB)
+        odpowiedzC = findViewById(R.id.odpowiedzC)
 
-        findViewById<Button>(R.id.przyciskDalej).setOnClickListener {
+        val przyciskDalej = findViewById<Button>(R.id.przyciskDalej)
+        przyciskDalej.setOnClickListener {
             dalej()
         }
 
         pokazPytanie()
     }
 
-    private fun dalej() {
-        // który RadioButton jest zaznaczony? (-1 = żaden)
-        val zaznaczony = przyciskiOdpowiedzi.indexOfFirst { it.isChecked }
-        if (zaznaczony == pytania[numerPytania].poprawna) {
+    // punkt za dobrą odpowiedź, potem następne pytanie albo znowu pierwsze
+    fun dalej() {
+        var odpowiedz = ' '
+        if (odpowiedzA.isChecked) {
+            odpowiedz = 'A'
+        } else if (odpowiedzB.isChecked) {
+            odpowiedz = 'B'
+        } else if (odpowiedzC.isChecked) {
+            odpowiedz = 'C'
+        }
+        if (odpowiedz == pytania[numerPytania].poprawna) {
             punkty++
         }
 
-        // następne pytanie albo powrót do pierwszego
-        if (numerPytania < pytania.size - 1) {
-            numerPytania++
-        } else {
+        numerPytania++
+        if (numerPytania == pytania.size) {
             numerPytania = 0
-            // dodatkowo (nie wymagane): pokaż wynik po ostatnim pytaniu
+            // dodatkowo (nie wymagane): wynik po ostatnim pytaniu
             Toast.makeText(this, "Punkty: $punkty", Toast.LENGTH_SHORT).show()
         }
-
         pokazPytanie()
-        grupaOdpowiedzi.clearCheck()   // wszystkie pola radio odznaczone
     }
 
-    private fun pokazPytanie() {
+    fun pokazPytanie() {
         val pytanie = pytania[numerPytania]
         obrazPytania.setImageResource(pytanie.obraz)
-        trescPytania.text = pytanie.tresc
-        for (i in przyciskiOdpowiedzi.indices) {
-            przyciskiOdpowiedzi[i].text = pytanie.odpowiedzi[i]
-        }
+        napisPytanie.text = pytanie.tresc
+        odpowiedzA.text = pytanie.odpowiedzA
+        odpowiedzB.text = pytanie.odpowiedzB
+        odpowiedzC.text = pytanie.odpowiedzC
+        grupaOdpowiedzi.clearCheck()
     }
 }

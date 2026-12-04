@@ -2,7 +2,7 @@
 
 [⬅ main playbook](../README.md)
 
-Each folder is a **complete Android Studio project**: open the folder in Android Studio → Run. It also holds the official sheet(s), grading key(s), a README (task, key checklist, components used) and `preview.png` from the emulator.
+Each folder is a **complete Android Studio project**: open the folder in Android Studio → Run. It also holds the official sheet(s), grading key(s), a README (task, key checklist, components used) and `preview.jpg` from the emulator.
 At the exam you only need the two (or three) files listed under **Copy** in each README: `activity_main.xml`, `MainActivity.kt` (+ a class file).
 
 Folder names: `<category>_<topic>__<YYYY-MM>_task<N>`, where the date and task number are the sheet's (`2024-06_task1` = INF.04-**01**-**24.06**-SG). Categories: `form_` (forms), `list_` (ListView), `dice_` (dice games), `counter_`, `slider_`, `quiz_`.

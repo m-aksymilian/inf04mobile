@@ -8,12 +8,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
     // indeks w tablicy = liczba oczek (0 = znak zapytania)
-    val obrazyKosci = arrayOf(
+    val grafikiKosci = arrayOf(
         R.drawable.question,
         R.drawable.k1,
         R.drawable.k2,
@@ -25,7 +24,7 @@ class MainActivity : AppCompatActivity() {
     val wylosowaneLiczby = IntArray(5)
     var wynikGry = 0
 
-    lateinit var obrazy: Array<ImageView>
+    val obrazy = ArrayList<ImageView>()
     lateinit var napisWynikLosowania: TextView
     lateinit var napisWynikGry: TextView
 
@@ -39,13 +38,11 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        obrazy = arrayOf(
-            findViewById(R.id.obrazKosc1),
-            findViewById(R.id.obrazKosc2),
-            findViewById(R.id.obrazKosc3),
-            findViewById(R.id.obrazKosc4),
-            findViewById(R.id.obrazKosc5)
-        )
+        obrazy.add(findViewById(R.id.obrazKosc1))
+        obrazy.add(findViewById(R.id.obrazKosc2))
+        obrazy.add(findViewById(R.id.obrazKosc3))
+        obrazy.add(findViewById(R.id.obrazKosc4))
+        obrazy.add(findViewById(R.id.obrazKosc5))
         napisWynikLosowania = findViewById(R.id.napisWynikLosowania)
         napisWynikGry = findViewById(R.id.napisWynikGry)
 
@@ -62,8 +59,8 @@ class MainActivity : AppCompatActivity() {
     // losuje 5 liczb 1..6, pokazuje obrazy, liczy punkty rzutu i wynik gry
     fun rzucKoscmi() {
         for (i in 0 until wylosowaneLiczby.size) {
-            wylosowaneLiczby[i] = Random.nextInt(1, 7)
-            obrazy[i].setImageResource(obrazyKosci[wylosowaneLiczby[i]])
+            wylosowaneLiczby[i] = (1..6).random()
+            obrazy[i].setImageResource(grafikiKosci[wylosowaneLiczby[i]])
         }
         val punkty = policzPunkty(wylosowaneLiczby)
         wynikGry += punkty

@@ -2,7 +2,7 @@
 
 [⬅ all practice apps](../README.md)
 
-![podgląd](podglad.png)
+![podgląd](podglad.jpg)
 
 **Files:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/lista/MainActivity.kt)
 

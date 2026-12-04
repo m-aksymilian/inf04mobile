@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheet: [22.06 SG](exam_sheet_2022-06_task1_SG.pdf) · Key: [22.06 SG](grading_key_2022-06_task1_SG.xlsx)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/domek/MainActivity.kt) · image `obraz.jpg` from `zad1.zip` (password `!Turystyk@`) → `res/drawable`
 

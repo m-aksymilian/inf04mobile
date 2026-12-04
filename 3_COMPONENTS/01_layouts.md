@@ -120,7 +120,7 @@ Use for: "pole edycyjne i przycisk w rozkładzie horyzontalnym" (23.01 notes). T
 
 ### LAY-05 · Image on the left, column of controls on the right
 
-Use for: 25.01 home devices (image + name + field + button + status). Copy the whole block once per device.
+Use for: 25.01 home devices (image + name + field + button + status). Copy the whole block once per device and **give the copy new ids** (e.g. `przyciskPralka` / `przyciskOdkurzacz`): with two identical ids the second button never reacts.
 
 ```xml
 <LinearLayout

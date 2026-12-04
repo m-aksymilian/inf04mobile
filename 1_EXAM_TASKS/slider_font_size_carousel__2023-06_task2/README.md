@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheet: [23.06 SG](exam_sheet_2023-06_task2_SG.pdf) · Key: [23.06 SG](grading_key_2023-06_task2_SG.xlsx)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/czcionka/MainActivity.kt) · no images
 

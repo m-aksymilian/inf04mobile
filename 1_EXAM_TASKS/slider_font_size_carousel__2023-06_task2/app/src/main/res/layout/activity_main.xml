@@ -7,7 +7,7 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- page margins 20: padding on an inner layout (the base code overwrites the padding of "main") -->
+    <!-- margines strony 20: padding na wewnętrznym rozkładzie (kod szablonu nadpisuje padding "main") -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -37,8 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:max="40"
-            android:progress="0" />
+            android:max="40" />
 
         <TextView
             android:id="@+id/napisCytat"

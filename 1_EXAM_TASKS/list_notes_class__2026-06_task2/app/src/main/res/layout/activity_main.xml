@@ -15,7 +15,7 @@
         android:textColor="#0000CD"
         android:textSize="28sp" />
 
-    <!-- height 0dp + weight 1: the list takes all the free space, the form stays at the bottom -->
+    <!-- wysokość 0dp + weight 1: lista zajmuje wolne miejsce, formularz zostaje na dole -->
     <ListView
         android:id="@+id/listaNotatek"
         android:layout_width="match_parent"

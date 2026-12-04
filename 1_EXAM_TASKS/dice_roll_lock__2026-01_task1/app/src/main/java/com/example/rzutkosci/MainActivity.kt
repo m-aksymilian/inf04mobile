@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
 
     // indeks w tablicy = liczba oczek (kosc0 = pusta ściana)
-    val plikiKosci = arrayOf(
+    val grafikiKosci = arrayOf(
         R.drawable.kosc0,
         R.drawable.kosc1,
         R.drawable.kosc2,
@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     )
     val kosci = arrayOf(Kosc(), Kosc(), Kosc(), Kosc(), Kosc())
 
-    lateinit var obrazyKosci: Array<ImageView>
+    val obrazy = ArrayList<ImageView>()
     lateinit var napisSuma: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,18 +36,16 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        obrazyKosci = arrayOf(
-            findViewById(R.id.obrazKosc1),
-            findViewById(R.id.obrazKosc2),
-            findViewById(R.id.obrazKosc3),
-            findViewById(R.id.obrazKosc4),
-            findViewById(R.id.obrazKosc5)
-        )
+        obrazy.add(findViewById(R.id.obrazKosc1))
+        obrazy.add(findViewById(R.id.obrazKosc2))
+        obrazy.add(findViewById(R.id.obrazKosc3))
+        obrazy.add(findViewById(R.id.obrazKosc4))
+        obrazy.add(findViewById(R.id.obrazKosc5))
         napisSuma = findViewById(R.id.napisSuma)
 
         // każdy obraz dostaje swoją obsługę kliknięcia (numer = indeks kości)
-        for (i in 0 until obrazyKosci.size) {
-            obrazyKosci[i].setOnClickListener {
+        for (i in 0 until obrazy.size) {
+            obrazy[i].setOnClickListener {
                 zmienDostepnosc(i)
             }
         }
@@ -63,20 +61,19 @@ class MainActivity : AppCompatActivity() {
         var suma = 0
         for (i in 0 until kosci.size) {
             kosci[i].rzuc()
-            obrazyKosci[i].setImageResource(plikiKosci[kosci[i].liczbaOczek])
+            obrazy[i].setImageResource(grafikiKosci[kosci[i].liczbaOczek])
             suma += kosci[i].liczbaOczek
         }
-        napisSuma.text = suma.toString()
+        napisSuma.text = "$suma"
     }
 
     // dostępna -> niedostępna (50% przezroczystości) i z powrotem
     fun zmienDostepnosc(numer: Int) {
+        kosci[numer].dostepna = !kosci[numer].dostepna
         if (kosci[numer].dostepna) {
-            kosci[numer].dostepna = false
-            obrazyKosci[numer].alpha = 0.5f
+            obrazy[numer].alpha = 1.0f
         } else {
-            kosci[numer].dostepna = true
-            obrazyKosci[numer].alpha = 1.0f
+            obrazy[numer].alpha = 0.5f
         }
     }
 }

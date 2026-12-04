@@ -17,7 +17,11 @@ class PytanieZamkniete(
 ) : Pytanie(tresc, obraz) {
 
     override fun sprawdzOdpowiedz(odpowiedz: Char): Boolean {
-        odpowiedzPoprawna = odpowiedz == poprawna
+        if (odpowiedz == poprawna) {
+            odpowiedzPoprawna = true
+        } else {
+            odpowiedzPoprawna = false
+        }
         return odpowiedzPoprawna
     }
 }

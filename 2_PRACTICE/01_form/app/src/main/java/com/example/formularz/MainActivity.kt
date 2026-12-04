@@ -12,7 +12,16 @@ import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
-    private var odkurzaczWlaczony = false
+    var odkurzaczWlaczony = false
+
+    lateinit var poleEmail: EditText
+    lateinit var poleHaslo: EditText
+    lateinit var polePowtorzHaslo: EditText
+    lateinit var napisKomunikat: TextView
+    lateinit var poleNumer: EditText
+    lateinit var napisNumer: TextView
+    lateinit var przyciskWlacz: Button
+    lateinit var napisStan: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,55 +33,61 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // odwołanie do kontrolek z XML (findViewById + id z activity_main.xml)
-        val poleEmail = findViewById<EditText>(R.id.poleEmail)
-        val poleHaslo = findViewById<EditText>(R.id.poleHaslo)
-        val polePowtorzHaslo = findViewById<EditText>(R.id.polePowtorzHaslo)
+        poleEmail = findViewById(R.id.poleEmail)
+        poleHaslo = findViewById(R.id.poleHaslo)
+        polePowtorzHaslo = findViewById(R.id.polePowtorzHaslo)
+        napisKomunikat = findViewById(R.id.napisKomunikat)
+        poleNumer = findViewById(R.id.poleNumer)
+        napisNumer = findViewById(R.id.napisNumer)
+        przyciskWlacz = findViewById(R.id.przyciskWlacz)
+        napisStan = findViewById(R.id.napisStan)
+
         val przyciskZatwierdz = findViewById<Button>(R.id.przyciskZatwierdz)
-        val komunikat = findViewById<TextView>(R.id.komunikat)
-
-        val poleNumer = findViewById<EditText>(R.id.poleNumer)
         val przyciskNumer = findViewById<Button>(R.id.przyciskNumer)
-        val napisNumer = findViewById<TextView>(R.id.napisNumer)
-
-        val przyciskWlacz = findViewById<Button>(R.id.przyciskWlacz)
-        val napisStan = findViewById<TextView>(R.id.napisStan)
-
-        // 21.06: walidacja e-mail (zawiera @) i porównanie haseł
         przyciskZatwierdz.setOnClickListener {
-            val email = poleEmail.text.toString()
-            val haslo = poleHaslo.text.toString()
-            val powtorzoneHaslo = polePowtorzHaslo.text.toString()
-
-            if (!email.contains("@")) {
-                komunikat.text = "Nieprawidłowy adres e-mail"
-            } else if (haslo != powtorzoneHaslo) {
-                komunikat.text = "Hasła się różnią"
-            } else {
-                komunikat.text = "Witaj $email"
-                // okno z komunikatem (gdy arkusz pozwala "napis albo okno")
-                Toast.makeText(this, "Witaj $email", Toast.LENGTH_SHORT).show()
-            }
+            zatwierdz()
         }
-
-        // 25.01: liczba z pola, zmiana napisu tylko dla zakresu 1..12
         przyciskNumer.setOnClickListener {
-            val numer = poleNumer.text.toString().toIntOrNull()   // null, gdy pole puste
-            if (numer != null && numer >= 1 && numer <= 12) {
-                napisNumer.text = "Numer prania: $numer"
-            }
+            zatwierdzNumer()
         }
-
-        // 25.01: przełącznik - każde kliknięcie odwraca stan
         przyciskWlacz.setOnClickListener {
-            odkurzaczWlaczony = !odkurzaczWlaczony
-            if (odkurzaczWlaczony) {
-                przyciskWlacz.text = "Wyłącz"
-                napisStan.text = "Odkurzacz włączony"
-            } else {
-                przyciskWlacz.text = "Włącz"
-                napisStan.text = "Odkurzacz wyłączony"
-            }
+            przelaczOdkurzacz()
+        }
+    }
+
+    // 21.06: e-mail musi mieć @, hasła muszą być takie same
+    fun zatwierdz() {
+        val email = poleEmail.text.toString()
+        val haslo = poleHaslo.text.toString()
+        val powtorzoneHaslo = polePowtorzHaslo.text.toString()
+
+        if (!email.contains("@")) {
+            napisKomunikat.text = "Nieprawidłowy adres e-mail"
+        } else if (haslo != powtorzoneHaslo) {
+            napisKomunikat.text = "Hasła się różnią"
+        } else {
+            napisKomunikat.text = "Witaj $email"
+            Toast.makeText(this, "Witaj $email", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // 25.01: zmiana napisu tylko dla liczby 1..12
+    fun zatwierdzNumer() {
+        val numer = poleNumer.text.toString().toIntOrNull()
+        if (numer != null && numer >= 1 && numer <= 12) {
+            napisNumer.text = "Numer prania: $numer"
+        }
+    }
+
+    // 25.01: każde kliknięcie odwraca stan
+    fun przelaczOdkurzacz() {
+        odkurzaczWlaczony = !odkurzaczWlaczony
+        if (odkurzaczWlaczony) {
+            przyciskWlacz.text = "Wyłącz"
+            napisStan.text = "Odkurzacz włączony"
+        } else {
+            przyciskWlacz.text = "Włącz"
+            napisStan.text = "Odkurzacz wyłączony"
         }
     }
 }

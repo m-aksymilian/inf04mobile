@@ -2,7 +2,7 @@
 
 [⬅ component index](README.md)
 
-`Random.nextInt(od, do)`: **the upper bound is not included**, so 1..6 is `Random.nextInt(1, 7)`. Import: `kotlin.random.Random`.
+`(1..6).random()` gives a random whole number **from 1 to 6, both included**, exactly like the sheet says "od 1 do 6". No import is needed.
 
 ### RND-01 · Random number from a range
 
@@ -26,7 +26,6 @@ Use for: "losowana jest liczba z zakresu".
 // IMPORTY
 import android.widget.Button
 import android.widget.TextView
-import kotlin.random.Random
 ```
 
 ```kotlin
@@ -46,14 +45,14 @@ przyciskLosuj.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun losuj() {
-    val liczba = Random.nextInt(1, 7)
+    val liczba = (1..6).random()
     napisLosowa.text = "Wylosowano: $liczba"
 }
 ```
 
 ### RND-02 · Roll 5 dice into an array + sum of pips
 
-Use for: "losowanych jest 5 liczb od 1 do 6", "suma oczek". Join with IMG-03 to show the images.
+Use for: "losowanych jest 5 liczb od 1 do 6", "suma oczek". `IntArray(5)` = an array of 5 zeros to fill. Need the dice images too? Use IMG-06.
 
 ```xml
 <Button
@@ -73,7 +72,6 @@ Use for: "losowanych jest 5 liczb od 1 do 6", "suma oczek". Join with IMG-03 to 
 // IMPORTY
 import android.widget.Button
 import android.widget.TextView
-import kotlin.random.Random
 ```
 
 ```kotlin
@@ -95,17 +93,19 @@ przyciskRzut.setOnClickListener {
 // FUNKCJE (pod onCreate)
 fun rzucKostkami() {
     var suma = 0
+    var tekst = ""
     for (i in 0 until kostki.size) {
-        kostki[i] = Random.nextInt(1, 7)
+        kostki[i] = (1..6).random()
         suma += kostki[i]
+        tekst += "${kostki[i]} "
     }
-    napisRzut.text = "${kostki.joinToString(", ")} = $suma"
+    napisRzut.text = "$tekst= $suma"
 }
 ```
 
 ### RND-03 · Points: sum of the values that came up at least twice
 
-Use for: 24.06 / 25.01-SD dice game ("suma oczek dla wartości wylosowanych przynajmniej dwa razy"). Paste next to RND-02 and call `policzPunkty(kostki)`.
+Use for: 24.06 / 25.01-SD dice game ("suma oczek dla wartości wylosowanych przynajmniej dwa razy"). Paste next to RND-02 or IMG-06 and call `policzPunkty(kostki)`. The array must be an `IntArray` (as in RND-02).
 
 ```kotlin
 // FUNKCJE (pod onCreate)
@@ -128,7 +128,7 @@ fun policzPunkty(liczby: IntArray): Int {
 
 ### RND-04 · Random element of an array
 
-Use for: random question, random tip, random color.
+Use for: random question, random tip, random color. `tablica.random()` picks one element.
 
 ```xml
 <Button
@@ -147,7 +147,6 @@ Use for: random question, random tip, random color.
 // IMPORTY
 import android.widget.Button
 import android.widget.TextView
-import kotlin.random.Random
 ```
 
 ```kotlin
@@ -168,8 +167,7 @@ przyciskWylosujTekst.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun losujTekst() {
-    val indeks = Random.nextInt(porady.size)
-    napisWylosowanyTekst.text = porady[indeks]
+    napisWylosowanyTekst.text = porady.random()
 }
 ```
 
@@ -194,7 +192,6 @@ Use for: lottery-style tasks. Draw again while the number is already in the list
 // IMPORTY
 import android.widget.Button
 import android.widget.TextView
-import kotlin.random.Random
 ```
 
 ```kotlin
@@ -216,11 +213,11 @@ przyciskLotto.setOnClickListener {
 fun losujBezPowtorzen() {
     val wylosowane = ArrayList<Int>()
     while (wylosowane.size < 6) {
-        val liczba = Random.nextInt(1, 50)
+        val liczba = (1..49).random()
         if (!wylosowane.contains(liczba)) {
             wylosowane.add(liczba)
         }
     }
-    napisLotto.text = wylosowane.joinToString(", ")
+    napisLotto.text = "$wylosowane"
 }
 ```

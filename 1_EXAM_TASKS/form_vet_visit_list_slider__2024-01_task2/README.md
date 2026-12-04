@@ -2,7 +2,7 @@
 
 [⬅ all tasks](../README.md) · Sheets: [SG](exam_sheet_2024-01_task2_SG.pdf), [AG](exam_sheet_2024-01_task2_AG.pdf), [24.01 SD](exam_sheet_2024-01_task1_SD.pdf), [24.06 SD](exam_sheet_2024-06_task1_SD.pdf) · Keys: [SG](grading_key_2024-01_task2_SG.pdf), [AG](grading_key_2024-01_task2_AG.pdf), [24.01 SD](grading_key_2024-01_task1_SD.pdf), [24.06 SD](grading_key_2024-06_task1_SD.pdf)
 
-![preview](preview.png)
+![preview](preview.jpg)
 
 **Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/weterynarz/MainActivity.kt) · no images
 
