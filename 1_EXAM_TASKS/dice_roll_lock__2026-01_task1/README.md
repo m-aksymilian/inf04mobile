@@ -4,7 +4,7 @@
 
 ![preview](preview.jpg)
 
-**Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/rzutkosci/MainActivity.kt) · [Kosc.kt](app/src/main/java/com/example/rzutkosci/Kosc.kt) · images `kosc0.png`…`kosc6.png` from `zad1.7z` → `res/drawable`
+**Copy:** [activity_main.xml](app/src/main/res/layout/activity_main.xml) · [MainActivity.kt](app/src/main/java/com/example/rzutkosci/MainActivity.kt) · [Kosc.kt](app/src/main/java/com/example/rzutkosci/Kosc.kt) · images `kosc0.png`…`kosc6.png` from `zad1.7z` (password `@Kosc6`) → `res/drawable`
 
 ## Task (from the sheet)
 - 5 images `kosc0.png` (2 in the top row, 3 below), button "RZUT", text "0" (font 40) = sum of the pips

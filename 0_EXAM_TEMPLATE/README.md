@@ -1,4 +1,4 @@
-# 0_BASE – the base program
+# 0_EXAM_TEMPLATE – the base program
 
 What Android Studio creates with **New Project → Empty Views Activity** (Kotlin, min SDK 24). Every project in `1_EXAM_TASKS` and `2_PRACTICE` starts as a copy of this.
 

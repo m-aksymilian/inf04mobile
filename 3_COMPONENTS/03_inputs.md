@@ -169,14 +169,14 @@ Use for: "oblicz", prices, BMI, averages. `numberDecimal` allows a dot. `toDoubl
 
 ```xml
 <EditText
-    android:id="@+id/poleA"
+    android:id="@+id/polePierwsza"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:hint="Pierwsza liczba"
     android:inputType="numberDecimal" />
 
 <EditText
-    android:id="@+id/poleB"
+    android:id="@+id/poleDruga"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:hint="Druga liczba"
@@ -204,15 +204,15 @@ import android.widget.TextView
 
 ```kotlin
 // POLA (nad onCreate)
-lateinit var poleA: EditText
-lateinit var poleB: EditText
+lateinit var polePierwsza: EditText
+lateinit var poleDruga: EditText
 lateinit var napisSuma: TextView
 ```
 
 ```kotlin
 // W onCreate (pod blokiem insets)
-poleA = findViewById(R.id.poleA)
-poleB = findViewById(R.id.poleB)
+polePierwsza = findViewById(R.id.polePierwsza)
+poleDruga = findViewById(R.id.poleDruga)
 napisSuma = findViewById(R.id.napisSuma)
 val przyciskOblicz = findViewById<Button>(R.id.przyciskOblicz)
 przyciskOblicz.setOnClickListener {
@@ -223,12 +223,12 @@ przyciskOblicz.setOnClickListener {
 ```kotlin
 // FUNKCJE (pod onCreate)
 fun oblicz() {
-    val a = poleA.text.toString().toDoubleOrNull()
-    val b = poleB.text.toString().toDoubleOrNull()
-    if (a == null || b == null) {
+    val pierwsza = polePierwsza.text.toString().toDoubleOrNull()
+    val druga = poleDruga.text.toString().toDoubleOrNull()
+    if (pierwsza == null || druga == null) {
         napisSuma.text = "Podaj obie liczby"
     } else {
-        napisSuma.text = "Suma: ${a + b}"
+        napisSuma.text = "Suma: ${pierwsza + druga}"
     }
 }
 ```

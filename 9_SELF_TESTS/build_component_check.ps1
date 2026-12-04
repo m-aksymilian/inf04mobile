@@ -52,14 +52,14 @@ foreach ($file in Get-ChildItem $componentsDir -Filter '*.md' | Where-Object { $
 }
 Write-Host "Components found: $($components.Count)"
 
-# ---------- 2. fresh project from 0_BASE ----------
+# ---------- 2. fresh project from 0_EXAM_TEMPLATE ----------
 # keep app/build (Gradle cache), regenerate only the sources
 $app = Join-Path $out 'app'
 if (Test-Path (Join-Path $app 'src')) { Remove-Item -Recurse -Force (Join-Path $app 'src') }
 New-Item -ItemType Directory -Force $app | Out-Null
-Copy-Item (Join-Path $repo '0_BASE\app\build.gradle.kts') $app
-Copy-Item (Join-Path $repo '0_BASE\app\proguard-rules.pro') $app
-Copy-Item -Recurse (Join-Path $repo '0_BASE\app\src\main\res') (Join-Path $app 'src\main\res')
+Copy-Item (Join-Path $repo '0_EXAM_TEMPLATE\app\build.gradle.kts') $app
+Copy-Item (Join-Path $repo '0_EXAM_TEMPLATE\app\proguard-rules.pro') $app
+Copy-Item -Recurse (Join-Path $repo '0_EXAM_TEMPLATE\app\src\main\res') (Join-Path $app 'src\main\res')
 Remove-Item (Join-Path $app 'src\main\res\layout\activity_main.xml')
 $gradle = [System.IO.File]::ReadAllText((Join-Path $app 'build.gradle.kts'), $utf8) -replace 'com\.example\.baza', 'com.example.komponenty'
 Write-Utf8 (Join-Path $app 'build.gradle.kts') $gradle
@@ -134,7 +134,7 @@ Copy-Item (Join-Path $tplDir 'activity_main.xml') (Join-Path $app 'src\main\res\
 # manifest
 $entries = "        <activity android:name="".start.MainActivity"" android:exported=""true"">`n            <intent-filter>`n                <action android:name=""android.intent.action.MAIN"" />`n                <category android:name=""android.intent.category.LAUNCHER"" />`n            </intent-filter>`n        </activity>`n"
 foreach ($a in $activities) { $entries += "        <activity android:name="".$($a.Pkg).KomponentActivity"" />`n" }
-$manifest = [System.IO.File]::ReadAllText((Join-Path $repo '0_BASE\app\src\main\AndroidManifest.xml'), $utf8) -replace "`r`n", "`n"
+$manifest = [System.IO.File]::ReadAllText((Join-Path $repo '0_EXAM_TEMPLATE\app\src\main\AndroidManifest.xml'), $utf8) -replace "`r`n", "`n"
 $manifest = [regex]::Replace($manifest, '(?s)        <activity.*</activity>\n', $entries)
 Write-Utf8 (Join-Path $app 'src\main\AndroidManifest.xml') $manifest
 

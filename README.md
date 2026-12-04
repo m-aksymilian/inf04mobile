@@ -14,18 +14,36 @@ The mobile part of my INF.04 toolbox (siblings: `C--` console, `inf04-react` web
 | a **bigger app mixing topics** | [2_PRACTICE](2_PRACTICE/README.md): 6 apps |
 | what **the grader checks** | [Grader checklist](#grader-checklist-from-every-key) |
 | why it **crashes / looks wrong** | [Pitfalls](#pitfalls) |
+| **how the code is written** (ids, a named function per click, if/else, no `?:` / `when`) | [CODE_STYLE.md](CODE_STYLE.md) |
 
 | Folder | What's inside |
 |---|---|
-| [0_BASE](0_BASE) | untouched *Empty Views Activity* project = what Android Studio gives you |
+| [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md) | untouched *Empty Views Activity* project = what Android Studio gives you |
 | [1_EXAM_TASKS](1_EXAM_TASKS/README.md) | 10 official tasks: full project + sheet(s) + key(s) + README + self-test |
 | [2_PRACTICE](2_PRACTICE/README.md) | 6 practice apps (form, images/counter/dice, slider + list, quiz, notes list, task list with filters) |
 | [3_COMPONENTS](3_COMPONENTS/README.md) | **the component library**: 69 pieces, each split into XML / imports / fields / onCreate / functions blocks |
 | [9_SELF_TESTS](9_SELF_TESTS/README.md) | one script that builds everything and runs it on the emulator (not needed at the exam) |
 
+## How names work
+
+Every name says **what** is inside first, so a folder listing reads like a table of contents. The same patterns are used in `C--`, `inf04-desktop` and `inf04-react`.
+
+| Where | Pattern | Example | Read it as |
+|---|---|---|---|
+| exam task folder | `<category>_<topic>__<YYYY-MM>_task<N>` | `dice_game_score__2024-06_task1` | a dice task, exam session June 2024, task 1 (= INF.04-**01**-**24.06**-SG) |
+| sheet / key in a task folder | `exam_sheet_<YYYY-MM>_task<N>_<SG/SD/AG>.pdf`, `grading_key_….pdf/.xlsx` | `exam_sheet_2025-01_task1_SD.pdf` | sheet INF.04-01-25.01-SD (SG = main session, SD = extra date, AG = adapted version) |
+| practice app | `<NN>_<topic>` | `04_quiz_radio` | 4th practice app |
+| component file | `<NN>_<topic>.md`, the components inside have IDs | `06_images.md` → `IMG-06` | images, component 6 |
+| ids in the layout | the view type in Polish + what it is | `przyciskZatwierdz`, `napisWynik`, `poleEmail` | see [CODE_STYLE.md](CODE_STYLE.md#3-names) |
+
+Exam task categories: `form_`, `list_`, `dice_`, `counter_`, `slider_`, `quiz_`.
+Names stay as they are where the exam or Android Studio decides them: `activity_main.xml`, `MainActivity.kt`, `app/`, the images given with the sheet (`kosc1.png`, `obraz.jpg`), the folders the sheet names (`mobilna`, `dokumentacja`).
+
 ---
 
 ## Exam day – the playbook
+Write the code the way [CODE_STYLE.md](CODE_STYLE.md) shows: ids named after the view, a named function for every click, `if / else`.
+
 
 1. **Read the mobile part of the sheet.** Write down: the folder names (`mobilna`, `dokumentacja`…), the exact texts, colors (`#RRGGBB`), sizes, the archive password, and the screenshot names.
 2. **New project:** Android Studio → New Project → **Empty Views Activity** (*not* "Empty Activity", which is Jetpack Compose and gets **0 points for the layout criteria**). Language **Kotlin**, Minimum SDK as offered. Save it **inside the `mobilna` folder**.
