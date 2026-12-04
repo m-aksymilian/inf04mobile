@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- START TEMPLATE: replace the whole res/layout/activity_main.xml with this file.
+     Root = vertical LinearLayout. KEEP android:id="@+id/main" (the code in MainActivity looks it up).
+     Need a page margin? Put android:padding on an inner LinearLayout (LAY-02), not on this root. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="Tytuł"
+        android:textSize="28sp" />
+
+    <EditText
+        android:id="@+id/poleTekst"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Podpowiedź"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/przyciskOk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="OK" />
+
+    <TextView
+        android:id="@+id/napisWynik"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Autor: 00000000000" />
+
+</LinearLayout>
